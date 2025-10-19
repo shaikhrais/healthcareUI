@@ -1,0 +1,532 @@
+{
+  "staff": [
+    {
+      "id": 1,
+      "firstName": "Mohammedrais",
+      "lastName": "Shaikh",
+      "initials": "M.S.",
+      "email": "mohammedrais@jane.com",
+      "phone": "+1 (555) 123-4567",
+      "role": "Massage Therapist",
+      "color": "#00C1CA",
+      "status": "active",
+      "shifts": [
+        {
+          "dayOfWeek": 0,
+          "startHour": 9,
+          "startMinute": 0,
+          "endHour": 17,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 12, "startMinute": 0, "endHour": 13, "endMinute": 0, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 1,
+          "startHour": 9,
+          "startMinute": 0,
+          "endHour": 17,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 12, "startMinute": 0, "endHour": 13, "endMinute": 0, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 2,
+          "startHour": 9,
+          "startMinute": 0,
+          "endHour": 17,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 12, "startMinute": 0, "endHour": 13, "endMinute": 0, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 3,
+          "startHour": 9,
+          "startMinute": 0,
+          "endHour": 17,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 12, "startMinute": 0, "endHour": 13, "endMinute": 0, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 4,
+          "startHour": 9,
+          "startMinute": 0,
+          "endHour": 17,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 12, "startMinute": 0, "endHour": 13, "endMinute": 0, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 5,
+          "startHour": 10,
+          "startMinute": 0,
+          "endHour": 16,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 12, "startMinute": 30, "endHour": 13, "endMinute": 0, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 6,
+          "startHour": 10,
+          "startMinute": 0,
+          "endHour": 15,
+          "endMinute": 0,
+          "breaks": []
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "firstName": "Sarah",
+      "lastName": "Johnson",
+      "initials": "S.J.",
+      "email": "sarah@jane.com",
+      "phone": "+1 (555) 234-5678",
+      "role": "Massage Therapist",
+      "color": "#A8D5BA",
+      "status": "active",
+      "shifts": [
+        {
+          "dayOfWeek": 1,
+          "startHour": 8,
+          "startMinute": 0,
+          "endHour": 16,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 12, "startMinute": 0, "endHour": 12, "endMinute": 30, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 2,
+          "startHour": 8,
+          "startMinute": 0,
+          "endHour": 16,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 12, "startMinute": 0, "endHour": 12, "endMinute": 30, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 3,
+          "startHour": 8,
+          "startMinute": 0,
+          "endHour": 16,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 12, "startMinute": 0, "endHour": 12, "endMinute": 30, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 4,
+          "startHour": 8,
+          "startMinute": 0,
+          "endHour": 16,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 12, "startMinute": 0, "endHour": 12, "endMinute": 30, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 5,
+          "startHour": 8,
+          "startMinute": 0,
+          "endHour": 16,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 12, "startMinute": 0, "endHour": 12, "endMinute": 30, "type": "lunch" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "firstName": "Michael",
+      "lastName": "Chen",
+      "initials": "M.C.",
+      "email": "michael@jane.com",
+      "phone": "+1 (555) 345-6789",
+      "role": "Physiotherapist",
+      "color": "#FFB6C1",
+      "status": "active",
+      "shifts": [
+        {
+          "dayOfWeek": 0,
+          "startHour": 10,
+          "startMinute": 0,
+          "endHour": 18,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 13, "startMinute": 0, "endHour": 14, "endMinute": 0, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 2,
+          "startHour": 10,
+          "startMinute": 0,
+          "endHour": 18,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 13, "startMinute": 0, "endHour": 14, "endMinute": 0, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 4,
+          "startHour": 10,
+          "startMinute": 0,
+          "endHour": 18,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 13, "startMinute": 0, "endHour": 14, "endMinute": 0, "type": "lunch" }
+          ]
+        },
+        {
+          "dayOfWeek": 6,
+          "startHour": 10,
+          "startMinute": 0,
+          "endHour": 15,
+          "endMinute": 0,
+          "breaks": []
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "firstName": "Emily",
+      "lastName": "Rodriguez",
+      "initials": "E.R.",
+      "email": "emily@jane.com",
+      "phone": "+1 (555) 456-7890",
+      "role": "Massage Therapist",
+      "color": "#FFD39A",
+      "status": "active",
+      "shifts": [
+        {
+          "dayOfWeek": 1,
+          "startHour": 13,
+          "startMinute": 0,
+          "endHour": 21,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 17, "startMinute": 0, "endHour": 17, "endMinute": 30, "type": "dinner" }
+          ]
+        },
+        {
+          "dayOfWeek": 2,
+          "startHour": 13,
+          "startMinute": 0,
+          "endHour": 21,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 17, "startMinute": 0, "endHour": 17, "endMinute": 30, "type": "dinner" }
+          ]
+        },
+        {
+          "dayOfWeek": 3,
+          "startHour": 13,
+          "startMinute": 0,
+          "endHour": 21,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 17, "startMinute": 0, "endHour": 17, "endMinute": 30, "type": "dinner" }
+          ]
+        },
+        {
+          "dayOfWeek": 4,
+          "startHour": 13,
+          "startMinute": 0,
+          "endHour": 21,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 17, "startMinute": 0, "endHour": 17, "endMinute": 30, "type": "dinner" }
+          ]
+        },
+        {
+          "dayOfWeek": 5,
+          "startHour": 13,
+          "startMinute": 0,
+          "endHour": 21,
+          "endMinute": 0,
+          "breaks": [
+            { "startHour": 17, "startMinute": 0, "endHour": 17, "endMinute": 30, "type": "dinner" }
+          ]
+        }
+      ]
+    }
+  ],
+  "appointments": [
+    {
+      "id": 1,
+      "staffId": 1,
+      "dayOfWeek": 0,
+      "startHour": 9,
+      "startMinute": 0,
+      "duration": 75,
+      "patientId": 101,
+      "patientName": "John Smith",
+      "patientPhone": "+1 (555) 111-2222",
+      "appointmentType": "Massage Treatment",
+      "status": "scheduled",
+      "notes": "First time patient",
+      "createdAt": "2025-10-01T08:00:00Z",
+      "updatedAt": "2025-10-01T08:00:00Z"
+    },
+    {
+      "id": 2,
+      "staffId": 1,
+      "dayOfWeek": 1,
+      "startHour": 9,
+      "startMinute": 0,
+      "duration": 75,
+      "patientId": 102,
+      "patientName": "Sarah Johnson",
+      "patientPhone": "+1 (555) 222-3333",
+      "appointmentType": "Massage Treatment",
+      "status": "scheduled",
+      "notes": "Regular patient - prefers deep tissue",
+      "createdAt": "2025-10-01T09:00:00Z",
+      "updatedAt": "2025-10-01T09:00:00Z"
+    },
+    {
+      "id": 3,
+      "staffId": 1,
+      "dayOfWeek": 1,
+      "startHour": 14,
+      "startMinute": 0,
+      "duration": 75,
+      "patientId": 103,
+      "patientName": "Mike Davis",
+      "patientPhone": "+1 (555) 333-4444",
+      "appointmentType": "Complimentary Massage Treatment",
+      "status": "scheduled",
+      "notes": "Complimentary session for referral",
+      "createdAt": "2025-10-01T10:00:00Z",
+      "updatedAt": "2025-10-01T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "staffId": 2,
+      "dayOfWeek": 1,
+      "startHour": 8,
+      "startMinute": 0,
+      "duration": 60,
+      "patientId": 104,
+      "patientName": "Emily Chen",
+      "patientPhone": "+1 (555) 444-5555",
+      "appointmentType": "Massage Treatment - Female Requested",
+      "status": "scheduled",
+      "notes": "Female therapist requested",
+      "createdAt": "2025-10-01T11:00:00Z",
+      "updatedAt": "2025-10-01T11:00:00Z"
+    },
+    {
+      "id": 5,
+      "staffId": 2,
+      "dayOfWeek": 1,
+      "startHour": 13,
+      "startMinute": 0,
+      "duration": 75,
+      "patientId": 105,
+      "patientName": "David Wilson",
+      "patientPhone": "+1 (555) 555-6666",
+      "appointmentType": "Massage Treatment",
+      "status": "scheduled",
+      "notes": "Focus on lower back",
+      "createdAt": "2025-10-01T12:00:00Z",
+      "updatedAt": "2025-10-01T12:00:00Z"
+    },
+    {
+      "id": 6,
+      "staffId": 1,
+      "dayOfWeek": 2,
+      "startHour": 10,
+      "startMinute": 0,
+      "duration": 75,
+      "patientId": 106,
+      "patientName": "Lisa Anderson",
+      "patientPhone": "+1 (555) 666-7777",
+      "appointmentType": "Massage Treatment - Requested Student",
+      "status": "scheduled",
+      "notes": "Student therapist OK",
+      "createdAt": "2025-10-02T08:00:00Z",
+      "updatedAt": "2025-10-02T08:00:00Z"
+    },
+    {
+      "id": 7,
+      "staffId": 1,
+      "dayOfWeek": 2,
+      "startHour": 13,
+      "startMinute": 0,
+      "duration": 75,
+      "patientId": 107,
+      "patientName": "James Brown",
+      "patientPhone": "+1 (555) 777-8888",
+      "appointmentType": "Massage Treatment",
+      "status": "scheduled",
+      "notes": "Sports massage",
+      "createdAt": "2025-10-02T09:00:00Z",
+      "updatedAt": "2025-10-02T09:00:00Z"
+    },
+    {
+      "id": 8,
+      "staffId": 2,
+      "dayOfWeek": 2,
+      "startHour": 14,
+      "startMinute": 30,
+      "duration": 60,
+      "patientId": 108,
+      "patientName": "Maria Garcia",
+      "patientPhone": "+1 (555) 888-9999",
+      "appointmentType": "Massage Treatment - Female Requested",
+      "status": "scheduled",
+      "notes": "Prenatal massage",
+      "createdAt": "2025-10-02T10:00:00Z",
+      "updatedAt": "2025-10-02T10:00:00Z"
+    },
+    {
+      "id": 9,
+      "staffId": 3,
+      "dayOfWeek": 2,
+      "startHour": 10,
+      "startMinute": 30,
+      "duration": 60,
+      "patientId": 109,
+      "patientName": "Robert Taylor",
+      "patientPhone": "+1 (555) 999-0000",
+      "appointmentType": "Physiotherapy Session",
+      "status": "scheduled",
+      "notes": "Knee rehabilitation",
+      "createdAt": "2025-10-02T11:00:00Z",
+      "updatedAt": "2025-10-02T11:00:00Z"
+    },
+    {
+      "id": 10,
+      "staffId": 4,
+      "dayOfWeek": 2,
+      "startHour": 15,
+      "startMinute": 0,
+      "duration": 75,
+      "patientId": 110,
+      "patientName": "Jennifer Lee",
+      "patientPhone": "+1 (555) 000-1111",
+      "appointmentType": "Massage Treatment",
+      "status": "scheduled",
+      "notes": "Relaxation massage",
+      "createdAt": "2025-10-02T12:00:00Z",
+      "updatedAt": "2025-10-02T12:00:00Z"
+    },
+    {
+      "id": 11,
+      "staffId": 1,
+      "dayOfWeek": 3,
+      "startHour": 9,
+      "startMinute": 15,
+      "duration": 90,
+      "patientId": 111,
+      "patientName": "William Martinez",
+      "patientPhone": "+1 (555) 111-2223",
+      "appointmentType": "Complimentary Massage Treatment",
+      "status": "scheduled",
+      "notes": "Extended session for injury recovery",
+      "createdAt": "2025-10-03T08:00:00Z",
+      "updatedAt": "2025-10-03T08:00:00Z"
+    },
+    {
+      "id": 12,
+      "staffId": 2,
+      "dayOfWeek": 3,
+      "startHour": 9,
+      "startMinute": 0,
+      "duration": 60,
+      "patientId": 112,
+      "patientName": "Amanda White",
+      "patientPhone": "+1 (555) 222-3334",
+      "appointmentType": "Massage Treatment - Female Requested",
+      "status": "scheduled",
+      "notes": "Neck and shoulder focus",
+      "createdAt": "2025-10-03T09:00:00Z",
+      "updatedAt": "2025-10-03T09:00:00Z"
+    },
+    {
+      "id": 13,
+      "staffId": 4,
+      "dayOfWeek": 3,
+      "startHour": 18,
+      "startMinute": 0,
+      "duration": 60,
+      "patientId": 113,
+      "patientName": "Christopher Moore",
+      "patientPhone": "+1 (555) 333-4445",
+      "appointmentType": "Massage Treatment",
+      "status": "scheduled",
+      "notes": "Evening appointment requested",
+      "createdAt": "2025-10-03T10:00:00Z",
+      "updatedAt": "2025-10-03T10:00:00Z"
+    },
+    {
+      "id": 14,
+      "staffId": 1,
+      "dayOfWeek": 4,
+      "startHour": 11,
+      "startMinute": 0,
+      "duration": 75,
+      "patientId": 114,
+      "patientName": "Jessica Taylor",
+      "patientPhone": "+1 (555) 444-5556",
+      "appointmentType": "Massage Treatment - Requested Student",
+      "status": "scheduled",
+      "notes": "Prefers morning appointments",
+      "createdAt": "2025-10-04T08:00:00Z",
+      "updatedAt": "2025-10-04T08:00:00Z"
+    },
+    {
+      "id": 15,
+      "staffId": 2,
+      "dayOfWeek": 4,
+      "startHour": 14,
+      "startMinute": 0,
+      "duration": 60,
+      "patientId": 115,
+      "patientName": "Daniel Harris",
+      "patientPhone": "+1 (555) 555-6667",
+      "appointmentType": "Massage Treatment",
+      "status": "scheduled",
+      "notes": "Regular weekly appointment",
+      "createdAt": "2025-10-04T09:00:00Z",
+      "updatedAt": "2025-10-04T09:00:00Z"
+    }
+  ],
+  "patients": [
+    {
+      "id": 101,
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@email.com",
+      "phone": "+1 (555) 111-2222",
+      "dateOfBirth": "1985-03-15",
+      "address": "123 Main St, City, State 12345",
+      "emergencyContact": "Jane Smith - +1 (555) 111-2223",
+      "medicalNotes": "No known allergies",
+      "preferredStaff": [1],
+      "createdAt": "2025-09-15T10:00:00Z"
+    },
+    {
+      "id": 102,
+      "firstName": "Sarah",
+      "lastName": "Johnson",
+      "email": "sarah.j@email.com",
+      "phone": "+1 (555) 222-3333",
+      "dateOfBirth": "1990-07-22",
+      "address": "456 Oak Ave, City, State 12345",
+      "emergencyContact": "Mike Johnson - +1 (555) 222-3334",
+      "medicalNotes": "Prefers deep tissue massage",
+      "preferredStaff": [1, 2],
+      "createdAt": "2025-08-20T11:00:00Z"
+    }
+  ]
+}

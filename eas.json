@@ -1,0 +1,134 @@
+{
+  "_comment": "EAS Build Configuration for Healthcare Application - Production deployment configuration with HIPAA compliance",
+  "cli": {
+    "version": ">= 7.0.0"
+  },
+  "build": {
+    "development": {
+      "env": {
+        "ENVIRONMENT": "development",
+        "HEALTHCARE_ENV": "dev",
+        "HIPAA_COMPLIANCE": "false",
+        "DEBUG_MODE": "true",
+        "LOG_LEVEL": "debug"
+      },
+      "developmentClient": true,
+      "distribution": "internal",
+      "ios": {
+        "resourceClass": "m-medium"
+      },
+      "android": {
+        "resourceClass": "medium",
+        "gradleCommand": ":app:assembleDebug"
+      }
+    },
+    "staging": {
+      "env": {
+        "ENVIRONMENT": "staging",
+        "HEALTHCARE_ENV": "staging",
+        "HIPAA_COMPLIANCE": "true",
+        "DEBUG_MODE": "false",
+        "LOG_LEVEL": "info",
+        "API_URL": "https://api.staging.healthcare.com",
+        "WS_URL": "wss://ws.staging.healthcare.com",
+        "FHIR_SERVER_URL": "https://fhir.staging.healthcare.com",
+        "ENCRYPTION_KEY_ID": "staging-key-001",
+        "AUDIT_ENDPOINT": "https://audit.staging.healthcare.com"
+      },
+      "distribution": "internal",
+      "ios": {
+        "resourceClass": "m-medium",
+        "buildConfiguration": "Release",
+        "bundle": true,
+        "config": "staging.plist"
+      },
+      "android": {
+        "resourceClass": "medium",
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
+      }
+    },
+    "production": {
+      "env": {
+        "ENVIRONMENT": "production",
+        "HEALTHCARE_ENV": "production",
+        "HIPAA_COMPLIANCE": "true",
+        "DEBUG_MODE": "false",
+        "LOG_LEVEL": "warn",
+        "API_URL": "https://api.healthcare.com",
+        "WS_URL": "wss://ws.healthcare.com",
+        "FHIR_SERVER_URL": "https://fhir.healthcare.com",
+        "ENCRYPTION_KEY_ID": "prod-key-001",
+        "AUDIT_ENDPOINT": "https://audit.healthcare.com",
+        "SENTRY_DSN": "https://your-sentry-dsn@sentry.io/project-id",
+        "ANALYTICS_KEY": "prod-analytics-key",
+        "CRASH_REPORTING": "true",
+        "PERFORMANCE_MONITORING": "true"
+      },
+      "distribution": "store",
+      "ios": {
+        "resourceClass": "m-large",
+        "buildConfiguration": "Release",
+        "bundle": true,
+        "config": "production.plist"
+      },
+      "android": {
+        "resourceClass": "large",
+        "buildType": "aab",
+        "gradleCommand": ":app:bundleRelease"
+      }
+    },
+    "production-ios": {
+      "extends": "production",
+      "ios": {
+        "resourceClass": "m-large",
+        "buildConfiguration": "Release",
+        "bundle": true,
+        "config": "production.plist",
+        "simulator": false,
+        "image": "latest"
+      }
+    },
+    "production-android": {
+      "extends": "production",
+      "android": {
+        "resourceClass": "large",
+        "buildType": "aab",
+        "gradleCommand": ":app:bundleRelease",
+        "image": "latest"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appleId": "your-apple-id@healthcare.com",
+        "ascAppId": "1234567890",
+        "appleTeamId": "ABCD123456",
+        "sku": "healthcare-app-ios",
+        "language": "en-US",
+        "companyName": "Healthcare Solutions Inc",
+        "appName": "Healthcare Management System"
+      },
+      "android": {
+        "serviceAccountKeyPath": "./google-service-account.json",
+        "track": "production",
+        "releaseStatus": "completed",
+        "changesNotSentForReview": false
+      }
+    },
+    "staging": {
+      "ios": {
+        "appleId": "your-apple-id@healthcare.com",
+        "ascAppId": "1234567890",
+        "appleTeamId": "ABCD123456",
+        "sku": "healthcare-app-ios-staging"
+      },
+      "android": {
+        "serviceAccountKeyPath": "./google-service-account.json",
+        "track": "internal",
+        "releaseStatus": "draft"
+      }
+    }
+  }
+}

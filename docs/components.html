@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Components Library - Jane App Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .nav {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .framework-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .component-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .component-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 4px;
+            border-left: 3px solid #667eea;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .data-attr {
+            background: #e9ecef;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .attr-name {
+            color: #007bff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧩 Components Library</h1>
+        <p>React components and UI framework analysis</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2>🎯 Detected Frameworks</h2>
+            <span class="framework-badge">React</span>
+
+        </div>
+
+        <div class="section">
+            <h2>🔧 Custom Elements</h2>
+            <div class="component-list">
+            </div>
+
+        </div>
+
+        <div class="section">
+            <h2>📝 Data Attributes</h2>
+            <p>Common data attributes found across the application:</p>
+            <div class="data-attr"><span class="attr-name">aria-checked</span> - Used on: button, span</div>
+            <div class="data-attr"><span class="attr-name">aria-controls</span> - Used on: button</div>
+            <div class="data-attr"><span class="attr-name">aria-current</span> - Used on: a</div>
+            <div class="data-attr"><span class="attr-name">aria-expanded</span> - Used on: button</div>
+            <div class="data-attr"><span class="attr-name">aria-haspopup</span> - Used on: button</div>
+            <div class="data-attr"><span class="attr-name">aria-hidden</span> - Used on: a, button, div, iframe, img</div>
+            <div class="data-attr"><span class="attr-name">aria-label</span> - Used on: a, aside, button, div, input</div>
+            <div class="data-attr"><span class="attr-name">aria-labelledby</span> - Used on: button, input, nav, select</div>
+            <div class="data-attr"><span class="attr-name">aria-owns</span> - Used on: button</div>
+            <div class="data-attr"><span class="attr-name">aria-pressed</span> - Used on: button</div>
+            <div class="data-attr"><span class="attr-name">aria-required</span> - Used on: input</div>
+            <div class="data-attr"><span class="attr-name">data-block-id</span> - Used on: div, nav, section</div>
+            <div class="data-attr"><span class="attr-name">data-block-name</span> - Used on: div, nav, section</div>
+            <div class="data-attr"><span class="attr-name">data-bootloader-hash</span> - Used on: link, script</div>
+            <div class="data-attr"><span class="attr-name">data-bootloader-hash-client</span> - Used on: script</div>
+            <div class="data-attr"><span class="attr-name">data-cf-beacon</span> - Used on: script</div>
+            <div class="data-attr"><span class="attr-name">data-color-scheme-mode</span> - Used on: body</div>
+            <div class="data-attr"><span class="attr-name">data-commandbar</span> - Used on: div, link, script</div>
+            <div class="data-attr"><span class="attr-name">data-commandbar-toplevel-styles</span> - Used on: div</div>
+            <div class="data-attr"><span class="attr-name">data-confirm</span> - Used on: a</div>
+            <div class="data-attr"><span class="attr-name">data-e2e-id</span> - Used on: a, button, span, svg</div>
+            <div class="data-attr"><span class="attr-name">data-emotion</span> - Used on: style</div>
+            <div class="data-attr"><span class="attr-name">data-fa-version</span> - Used on: svg</div>
+            <div class="data-attr"><span class="attr-name">data-has-chat-icon</span> - Used on: button</div>
+            <div class="data-attr"><span class="attr-name">data-headlessui-state</span> - Used on: button, div</div>
+            <div class="data-attr"><span class="attr-name">data-icon</span> - Used on: svg</div>
+            <div class="data-attr"><span class="attr-name">data-lynx-mode</span> - Used on: a</div>
+            <div class="data-attr"><span class="attr-name">data-match</span> - Used on: a</div>
+            <div class="data-attr"><span class="attr-name">data-matched-route</span> - Used on: body</div>
+            <div class="data-attr"><span class="attr-name">data-method</span> - Used on: a</div>
+            <div class="data-attr"><span class="attr-name">data-nocookies</span> - Used on: a, ul</div>
+            <div class="data-attr"><span class="attr-name">data-path</span> - Used on: body</div>
+            <div class="data-attr"><span class="attr-name">data-prefix</span> - Used on: svg</div>
+            <div class="data-attr"><span class="attr-name">data-react-aria-pressable</span> - Used on: a</div>
+            <div class="data-attr"><span class="attr-name">data-referrer</span> - Used on: div</div>
+            <div class="data-attr"><span class="attr-name">data-responsive-layout</span> - Used on: div</div>
+            <div class="data-attr"><span class="attr-name">data-rh</span> - Used on: body, link, meta, script, title</div>
+            <div class="data-attr"><span class="attr-name">data-s</span> - Used on: style</div>
+            <div class="data-attr"><span class="attr-name">data-spy</span> - Used on: body</div>
+            <div class="data-attr"><span class="attr-name">data-staff-member-id</span> - Used on: div</div>
+            <div class="data-attr"><span class="attr-name">data-styled</span> - Used on: style</div>
+            <div class="data-attr"><span class="attr-name">data-styled-version</span> - Used on: style</div>
+            <div class="data-attr"><span class="attr-name">data-tab-label</span> - Used on: a</div>
+            <div class="data-attr"><span class="attr-name">data-target</span> - Used on: body, button, g, input</div>
+            <div class="data-attr"><span class="attr-name">data-test-id</span> - Used on: a</div>
+            <div class="data-attr"><span class="attr-name">data-testid</span> - Used on: a, button, div, li, svg</div>
+            <div class="data-attr"><span class="attr-name">data-toggle</span> - Used on: a, button, div</div>
+            <div class="data-attr"><span class="attr-name">data-trigger-visible</span> - Used on: div</div>
+            <div class="data-attr"><span class="attr-name">data-url</span> - Used on: button</div>
+
+        </div>
+    </div>
+</body>
+</html>

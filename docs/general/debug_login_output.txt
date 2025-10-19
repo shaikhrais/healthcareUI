@@ -1,0 +1,66 @@
+
+================================================================================
+DEBUGGING LOGIN WITH CONSOLE MONITORING
+================================================================================
+
+1. Loading login page...
+
+2. Looking for email input...
+   Found email input!
+
+3. Entering credentials...
+
+4. Clicking Sign In...
+   Button clicked!
+
+5. Waiting for navigation (20 seconds)...
+   Monitoring console every 2 seconds...
+
+   --- After 2 seconds ---
+   Current URL: http://localhost:8081/
+   [INFO] http://localhost:8081/node_modules%5Cexpo%5CAppEntry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app 26768:22 "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools" "font-weight:bold"
+   [WARN] http://localhost:8081/node_modules%5Cexpo%5CAppEntry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app 33141:14 "\"shadow*\" style props are deprecated. Use \"boxShadow\"."
+   [INFO] http://localhost:8081/node_modules%5Cexpo%5CAppEntry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app 856:16 "Running application \"main\" with appParams:\n" Object "\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."
+   [WARN] http://localhost:8081/node_modules%5Cexpo%5CAppEntry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app 33141:14 "props.pointerEvents is deprecated. Use style.pointerEvents"
+   [WARN] http://localhost:8081/node_modules%5Cexpo%5CAppEntry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app 44438:16 "Animated: `useNativeDriver` is not supported because the native animated module is missing. Falling back to JS-based animation. To resolve this, add `RCTAnimation` module to this app, or remove `useNativeDriver`. Make sure to run `bundle exec pod install` first. Read more about autolinking: https://github.com/react-native-community/cli/blob/master/docs/autolinking.md"
+   [INFO] http://localhost:8081/ - [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq)
+   [ERROR] http://localhost:8081/favicon.ico - Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+   [ERROR] http://localhost:3001/api/auth/login - Failed to load resource: the server responded with a status of 400 (Bad Request)
+
+   --- After 4 seconds ---
+   Current URL: http://localhost:8081/
+
+   --- After 6 seconds ---
+   Current URL: http://localhost:8081/
+
+   --- After 8 seconds ---
+   Current URL: http://localhost:8081/
+
+   --- After 10 seconds ---
+   Current URL: http://localhost:8081/
+
+   --- After 12 seconds ---
+   Current URL: http://localhost:8081/
+
+   --- After 14 seconds ---
+   Current URL: http://localhost:8081/
+
+   --- After 16 seconds ---
+   Current URL: http://localhost:8081/
+
+   --- After 18 seconds ---
+   Current URL: http://localhost:8081/
+
+   --- After 20 seconds ---
+   Current URL: http://localhost:8081/
+
+6. Final state:
+   URL: http://localhost:8081/
+   Title: Login
+   Page source length: 12849 chars
+   First 200 chars: <html lang="en"><head><style id="react-native-stylesheet"></style>
+    <meta charset="utf-8">
+    <meta httpequiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-w
+
+7. Test complete. Browser will close in 5 seconds...

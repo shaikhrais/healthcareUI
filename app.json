@@ -1,0 +1,248 @@
+{
+  "expo": {
+    "name": "HealthCare Management",
+    "slug": "healthcare-management",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "healthcare",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#667eea"
+    },
+    "platforms": ["ios", "android", "web", "tvos"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.healthcare.management",
+      "buildNumber": "1",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app uses camera for patient documentation and medical imaging.",
+        "NSMicrophoneUsageDescription": "This app uses microphone for voice notes and telehealth consultations.",
+        "NSLocationWhenInUseUsageDescription": "This app uses location to find nearby healthcare facilities.",
+        "NSHealthShareUsageDescription": "This app integrates with HealthKit to track patient health metrics.",
+        "NSHealthUpdateUsageDescription": "This app updates HealthKit with health measurements and vitals.",
+        "NSContactsUsageDescription": "This app accesses contacts to quickly add patient information.",
+        "NSCalendarsUsageDescription": "This app integrates with your calendar for appointment scheduling.",
+        "NSPhotoLibraryUsageDescription": "This app accesses your photo library to attach medical documents.",
+        "NSFaceIDUsageDescription": "Use Face ID to securely access your healthcare data.",
+        "UIBackgroundModes": ["background-fetch", "background-processing", "remote-notification"],
+        "UILaunchStoryboardName": "SplashScreen",
+        "UIRequiredDeviceCapabilities": ["armv7"],
+        "UIStatusBarStyle": "UIStatusBarStyleDefault",
+        "UIUserInterfaceStyle": "Automatic"
+      },
+      "associatedDomains": ["applinks:healthcare.com", "applinks:*.healthcare.com"],
+      "appStoreUrl": "https://apps.apple.com/app/healthcare-management/id123456789",
+      "iPhone": {
+        "requiresFullScreen": false,
+        "statusBarStyle": "default",
+        "orientation": ["portrait", "landscape"],
+        "launchScreens": {
+          "iPhone5": "launch-640x1136.png",
+          "iPhone6": "launch-750x1334.png",
+          "iPhone6Plus": "launch-1242x2208.png",
+          "iPhoneX": "launch-1125x2436.png",
+          "iPhone12": "launch-1170x2532.png",
+          "iPhone14Pro": "launch-1179x2556.png",
+          "iPhone15Pro": "launch-1179x2556.png"
+        }
+      },
+      "iPad": {
+        "statusBarStyle": "default",
+        "orientation": ["portrait", "landscape", "portraitUpsideDown", "landscapeLeft", "landscapeRight"],
+        "launchScreens": {
+          "iPad": "launch-768x1024.png",
+          "iPadPro10": "launch-834x1194.png",
+          "iPadPro11": "launch-834x1194.png",
+          "iPadPro12": "launch-1024x1366.png"
+        }
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#667eea"
+      },
+      "package": "com.healthcare.management",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO", 
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "WAKE_LOCK",
+        "VIBRATE",
+        "USE_FINGERPRINT",
+        "USE_BIOMETRIC",
+        "READ_CONTACTS",
+        "WRITE_CONTACTS",
+        "READ_CALENDAR",
+        "WRITE_CALENDAR",
+        "RECEIVE_BOOT_COMPLETED",
+        "SYSTEM_ALERT_WINDOW"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "https",
+              "host": "healthcare.com"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
+      "googleServicesFile": "./google-services.json",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.healthcare.management",
+      "splash": {
+        "backgroundColor": "#667eea",
+        "resizeMode": "cover",
+        "density": {
+          "ldpi": "./assets/splash/android-ldpi.png",
+          "mdpi": "./assets/splash/android-mdpi.png",
+          "hdpi": "./assets/splash/android-hdpi.png",
+          "xhdpi": "./assets/splash/android-xhdpi.png",
+          "xxhdpi": "./assets/splash/android-xxhdpi.png",
+          "xxxhdpi": "./assets/splash/android-xxxhdpi.png"
+        }
+      },
+      "notification": {
+        "icon": "./assets/notification-icon-android.png",
+        "color": "#667eea"
+      },
+      "phone": {
+        "orientation": ["portrait", "landscape"],
+        "minSdkVersion": 23,
+        "targetSdkVersion": 34,
+        "compileSdkVersion": 34,
+        "screenOrientation": "user",
+        "windowSoftInputMode": "adjustResize"
+      },
+      "tablet": {
+        "orientation": ["portrait", "landscape", "portraitUpsideDown", "landscapeLeft", "landscapeRight"],
+        "minSdkVersion": 23,
+        "targetSdkVersion": 34,
+        "compileSdkVersion": 34,
+        "screenOrientation": "user",
+        "windowSoftInputMode": "adjustResize",
+        "requiresSmallestWidthDp": 600
+      }
+    },
+    "tvos": {
+      "bundleIdentifier": "com.healthcare.management.tv",
+      "buildNumber": "1",
+      "icon": "./assets/tv-icon.png",
+      "topShelf": "./assets/tv-top-shelf.png",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "UIUserInterfaceStyle": "Automatic",
+        "UIRequiredDeviceCapabilities": ["arm64"],
+        "CFBundleDisplayName": "HealthCare TV"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "manifest": "./public/manifest.json",
+      "build": {
+        "babel": {
+          "include": ["@expo/vector-icons"]
+        }
+      },
+      "config": {
+        "firebase": {
+          "apiKey": "your-web-api-key",
+          "authDomain": "healthcare.firebaseapp.com",
+          "projectId": "healthcare-management"
+        }
+      },
+      "meta": {
+        "viewport": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+      },
+      "startUrl": "/",
+      "shortName": "HealthCare",
+      "lang": "en"
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "15.1",
+            "newArchEnabled": false,
+            "infoPlist": {
+              "ITSAppUsesNonExemptEncryption": false,
+              "UIUserInterfaceStyle": "Automatic",
+              "UIViewControllerBasedStatusBarAppearance": false
+            }
+          },
+          "android": {
+            "compileSdkVersion": 34,
+            "targetSdkVersion": 34,
+            "minSdkVersion": 21,
+            "newArchEnabled": false,
+            "enableHermes": true,
+            "proguardMinifyEnabled": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "enableProguardInReleaseBuilds": true
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "turboModules": false,
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "healthcare-management-app"
+      },
+      "apiUrl": {
+        "development": "http://localhost:3001",
+        "staging": "https://staging-api.healthcare.com",
+        "production": "https://api.healthcare.com"
+      },
+      "sentryDsn": "https://your-sentry-dsn@sentry.io/project-id",
+      "analyticsKey": "your-analytics-key"
+    },
+    "hooks": {
+      "postPublish": [
+        {
+          "file": "sentry-expo/upload-sourcemaps",
+          "config": {
+            "organization": "healthcare-management",
+            "project": "mobile-app"
+          }
+        }
+      ]
+    },
+    "updates": {
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 5000,
+      "url": "https://u.expo.dev/healthcare-management-app"
+    },
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "notification": {
+      "icon": "./assets/notification-icon.png",
+      "color": "#667eea"
+    }
+  }
+}

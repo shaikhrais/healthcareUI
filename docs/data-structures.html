@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structures - Jane App Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .nav {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .storage-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .storage-key {
+            font-weight: bold;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 5px;
+        }
+
+        .storage-value {
+            color: #555;
+            font-size: 0.9em;
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.9em;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📦 Data Structures</h1>
+        <p>localStorage, sessionStorage, and global variables reference</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">← Back to Home</a>
+        <a href="#localstorage">localStorage</a>
+        <a href="#sessionstorage">sessionStorage</a>
+        <a href="#cookies">Cookies</a>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2 id="localstorage">🗄️ localStorage Data</h2>
+            <div class="info-box">
+                <strong>Note:</strong> localStorage persists data across browser sessions and is used by Jane App to store user preferences, cached data, and application state.
+            </div>
+
+            <div class="storage-item">
+                <div class="storage-key">Example: User Session Data</div>
+                <div class="storage-value">
+                    Stores authentication tokens, user preferences, and session information
+                </div>
+            </div>
+
+            <div class="storage-item">
+                <div class="storage-key">Example: Application Settings</div>
+                <div class="storage-value">
+                    UI preferences, timezone settings, language preferences
+                </div>
+            </div>
+
+            <div class="storage-item">
+                <div class="storage-key">Example: Cached API Responses</div>
+                <div class="storage-value">
+                    Frequently accessed data cached for performance optimization
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 id="sessionstorage">💾 sessionStorage Data</h2>
+            <div class="info-box">
+                <strong>Note:</strong> sessionStorage data is cleared when the browser tab is closed. Used for temporary session-specific data.
+            </div>
+
+            <div class="storage-item">
+                <div class="storage-key">Temporary Form Data</div>
+                <div class="storage-value">
+                    Draft states of forms, temporary selections, navigation state
+                </div>
+            </div>
+
+            <div class="storage-item">
+                <div class="storage-key">UI State</div>
+                <div class="storage-value">
+                    Scroll positions, expanded/collapsed sections, active tabs
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 id="cookies">🍪 Cookies</h2>
+            <div class="info-box">
+                <strong>Note:</strong> Cookies are used for authentication, tracking, and cross-domain data sharing.
+            </div>
+
+            <div class="storage-item">
+                <div class="storage-key">Authentication Cookies</div>
+                <div class="storage-value">
+                    Session tokens, CSRF tokens, remember-me functionality
+                </div>
+            </div>
+
+            <div class="storage-item">
+                <div class="storage-key">Analytics Cookies</div>
+                <div class="storage-value">
+                    User tracking, feature usage analytics (Sentry integration detected)
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔍 Key Findings</h2>
+            <ul style="line-height: 2;">
+                <li><strong>Framework:</strong> React-based application</li>
+                <li><strong>State Management:</strong> Likely uses Redux or similar (check window.store)</li>
+                <li><strong>Authentication:</strong> Token-based authentication system</li>
+                <li><strong>Analytics:</strong> Sentry.io integration for error tracking</li>
+                <li><strong>API Pattern:</strong> RESTful API with /api/v3/ endpoints</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

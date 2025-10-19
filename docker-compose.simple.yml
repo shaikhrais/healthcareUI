@@ -1,0 +1,25 @@
+services:
+  # Healthcare UI Application
+  healthcare-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.simple
+    container_name: healthcare-ui-app
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    environment:
+      - NODE_ENV=production
+      - HEALTHCARE_ENV=local-docker
+      - EXPO_PUBLIC_API_URL=http://localhost:3001
+      - EXPO_PUBLIC_ENCRYPTION_KEY=healthcare-local-key-2025
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "healthcare.service=ui"
+      - "healthcare.compliance=hipaa"
+      - "healthcare.environment=local-docker"

@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpoJane API Test Console</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #856404;
+        }
+
+        .warning strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .config-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .config-panel h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .config-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .config-row label {
+            flex: 0 0 120px;
+            font-weight: 600;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+
+        .config-row input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .config-row input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .config-row button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .config-row button:hover {
+            background: #5568d3;
+        }
+
+        .config-row button.logout {
+            background: #f44336;
+        }
+
+        .config-row button.logout:hover {
+            background: #d32f2f;
+        }
+
+        .auth-status {
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .auth-status.authenticated {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .auth-status.unauthenticated {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .endpoints-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .endpoint-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .endpoint-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .endpoint-header h3 {
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .endpoint-header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .endpoint-content {
+            padding: 20px;
+        }
+
+        .endpoint-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .endpoint-item .method-url {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .method {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .method.get { background: #28a745; color: white; }
+        .method.post { background: #007bff; color: white; }
+        .method.put { background: #ffc107; color: #333; }
+        .method.delete { background: #dc3545; color: white; }
+
+        .url {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #555;
+            flex: 1;
+        }
+
+        .endpoint-item input,
+        .endpoint-item textarea {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .endpoint-item textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .endpoint-item button {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .endpoint-item button:hover {
+            background: #5568d3;
+        }
+
+        .endpoint-item button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .response-panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .response-header {
+            padding: 20px;
+            background: #333;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .response-header h3 {
+            font-size: 18px;
+        }
+
+        .response-header button {
+            padding: 8px 15px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .response-content {
+            padding: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .response-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+
+        .response-item.error {
+            border-left-color: #dc3545;
+        }
+
+        .response-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .status-badge.success { background: #d4edda; color: #155724; }
+        .status-badge.error { background: #f8d7da; color: #721c24; }
+
+        .response-time {
+            color: #666;
+        }
+
+        .response-body {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .no-responses {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+        }
+
+        .label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🧪 ExpoJane API Test Console</h1>
+            <p>Comprehensive API endpoint testing interface - Test all backend endpoints without authentication</p>
+        </div>
+
+        <!-- Warning -->
+        <div class="warning">
+            <strong>⚠️ WARNING: UNSECURED TEST PAGE</strong>
+            This page is for development/testing purposes only. Do NOT use in production or expose publicly.
+        </div>
+
+        <!-- Configuration Panel -->
+        <div class="config-panel">
+            <h3>⚙️ Configuration</h3>
+            <div class="config-row">
+                <label>API Base URL:</label>
+                <input type="text" id="apiBaseUrl" value="http://localhost:3001" placeholder="http://localhost:3001">
+            </div>
+            <div class="config-row">
+                <label>Auth Status:</label>
+                <span id="authStatus" class="auth-status unauthenticated">🔓 Not Authenticated</span>
+            </div>
+            <div class="config-row">
+                <label>Quick Login:</label>
+                <input type="email" id="quickEmail" placeholder="admin@clinic.com" value="admin@clinic.com">
+                <input type="password" id="quickPassword" placeholder="password" value="password123">
+                <button onclick="quickLogin()">🔐 Login</button>
+                <button class="logout" onclick="logout()">🚪 Logout</button>
+            </div>
+        </div>
+
+        <!-- Endpoints Grid -->
+        <div class="endpoints-grid">
+            <!-- Authentication Endpoints -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <h3>🔐 Authentication</h3>
+                    <p>User authentication and registration</p>
+                </div>
+                <div class="endpoint-content">
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method post">POST</span>
+                            <span class="url">/api/auth/login</span>
+                        </div>
+                        <label class="label">Email</label>
+                        <input type="email" id="auth_login_email" placeholder="admin@clinic.com" value="admin@clinic.com">
+                        <label class="label">Password</label>
+                        <input type="password" id="auth_login_password" placeholder="password123" value="password123">
+                        <button onclick="testEndpoint('POST', '/api/auth/login', {email: document.getElementById('auth_login_email').value, password: document.getElementById('auth_login_password').value})">Test Login</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method post">POST</span>
+                            <span class="url">/api/auth/register</span>
+                        </div>
+                        <label class="label">Request Body (JSON)</label>
+                        <textarea id="auth_register_body" placeholder='{"email":"test@test.com","password":"password123","firstName":"Test","lastName":"User","role":"practitioner_limited"}'>{"email":"newuser@clinic.com","password":"password123","firstName":"New","lastName":"User","role":"practitioner_limited"}</textarea>
+                        <button onclick="testEndpoint('POST', '/api/auth/register', JSON.parse(document.getElementById('auth_register_body').value))">Test Register</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/auth/me</span>
+                        </div>
+                        <button onclick="testEndpoint('GET', '/api/auth/me')">Get Current User</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients Endpoints -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <h3>👥 Patients</h3>
+                    <p>Patient management operations</p>
+                </div>
+                <div class="endpoint-content">
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/patients</span>
+                        </div>
+                        <button onclick="testEndpoint('GET', '/api/patients')">Get All Patients</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method post">POST</span>
+                            <span class="url">/api/patients</span>
+                        </div>
+                        <label class="label">Request Body (JSON)</label>
+                        <textarea id="patients_create_body" placeholder='{"firstName":"John","lastName":"Doe","email":"john@example.com","phone":"1234567890","dateOfBirth":"1990-01-01"}'>{"firstName":"Test","lastName":"Patient","email":"testpatient@example.com","phone":"5555551234","dateOfBirth":"1985-06-15","gender":"male","address":"123 Test St"}</textarea>
+                        <button onclick="testEndpoint('POST', '/api/patients', JSON.parse(document.getElementById('patients_create_body').value))">Create Patient</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/patients/:id</span>
+                        </div>
+                        <label class="label">Patient ID</label>
+                        <input type="text" id="patient_id" placeholder="Enter patient ID">
+                        <button onclick="testEndpoint('GET', '/api/patients/' + document.getElementById('patient_id').value)">Get Patient by ID</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method put">PUT</span>
+                            <span class="url">/api/patients/:id</span>
+                        </div>
+                        <label class="label">Patient ID</label>
+                        <input type="text" id="patient_update_id" placeholder="Enter patient ID">
+                        <label class="label">Update Data (JSON)</label>
+                        <textarea id="patients_update_body" placeholder='{"firstName":"Updated Name"}'>{"phone":"5555559999","email":"updated@example.com"}</textarea>
+                        <button onclick="testEndpoint('PUT', '/api/patients/' + document.getElementById('patient_update_id').value, JSON.parse(document.getElementById('patients_update_body').value))">Update Patient</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method delete">DELETE</span>
+                            <span class="url">/api/patients/:id</span>
+                        </div>
+                        <label class="label">Patient ID</label>
+                        <input type="text" id="patient_delete_id" placeholder="Enter patient ID">
+                        <button onclick="testEndpoint('DELETE', '/api/patients/' + document.getElementById('patient_delete_id').value)">Delete Patient</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Endpoints -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <h3>📅 Appointments</h3>
+                    <p>Appointment scheduling and management</p>
+                </div>
+                <div class="endpoint-content">
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/appointments</span>
+                        </div>
+                        <button onclick="testEndpoint('GET', '/api/appointments')">Get All Appointments</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method post">POST</span>
+                            <span class="url">/api/appointments</span>
+                        </div>
+                        <label class="label">Request Body (JSON)</label>
+                        <textarea id="appointments_create_body">{"patientId":"PATIENT_ID_HERE","practitionerId":"PRACTITIONER_ID_HERE","appointmentDate":"2025-10-15","startTime":"10:00","duration":60,"appointmentType":"consultation","status":"scheduled"}</textarea>
+                        <button onclick="testEndpoint('POST', '/api/appointments', JSON.parse(document.getElementById('appointments_create_body').value))">Create Appointment</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/appointments/:id</span>
+                        </div>
+                        <label class="label">Appointment ID</label>
+                        <input type="text" id="appointment_id" placeholder="Enter appointment ID">
+                        <button onclick="testEndpoint('GET', '/api/appointments/' + document.getElementById('appointment_id').value)">Get Appointment by ID</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method put">PUT</span>
+                            <span class="url">/api/appointments/:id</span>
+                        </div>
+                        <label class="label">Appointment ID</label>
+                        <input type="text" id="appointment_update_id" placeholder="Enter appointment ID">
+                        <label class="label">Update Data (JSON)</label>
+                        <textarea id="appointments_update_body">{"status":"confirmed","startTime":"11:00"}</textarea>
+                        <button onclick="testEndpoint('PUT', '/api/appointments/' + document.getElementById('appointment_update_id').value, JSON.parse(document.getElementById('appointments_update_body').value))">Update Appointment</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method delete">DELETE</span>
+                            <span class="url">/api/appointments/:id</span>
+                        </div>
+                        <label class="label">Appointment ID</label>
+                        <input type="text" id="appointment_delete_id" placeholder="Enter appointment ID">
+                        <button onclick="testEndpoint('DELETE', '/api/appointments/' + document.getElementById('appointment_delete_id').value)">Delete Appointment</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff Endpoints -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <h3>👔 Staff</h3>
+                    <p>Staff/practitioner management</p>
+                </div>
+                <div class="endpoint-content">
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/staff</span>
+                        </div>
+                        <button onclick="testEndpoint('GET', '/api/staff')">Get All Staff</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/staff/:id</span>
+                        </div>
+                        <label class="label">Staff ID</label>
+                        <input type="text" id="staff_id" placeholder="Enter staff ID">
+                        <button onclick="testEndpoint('GET', '/api/staff/' + document.getElementById('staff_id').value)">Get Staff by ID</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method put">PUT</span>
+                            <span class="url">/api/staff/:id</span>
+                        </div>
+                        <label class="label">Staff ID</label>
+                        <input type="text" id="staff_update_id" placeholder="Enter staff ID">
+                        <label class="label">Update Data (JSON)</label>
+                        <textarea id="staff_update_body">{"phone":"5555551111","services":["Physiotherapy"]}</textarea>
+                        <button onclick="testEndpoint('PUT', '/api/staff/' + document.getElementById('staff_update_id').value, JSON.parse(document.getElementById('staff_update_body').value))">Update Staff</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Endpoints -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <h3>💰 Billing</h3>
+                    <p>Invoice and payment management</p>
+                </div>
+                <div class="endpoint-content">
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/billing/invoices</span>
+                        </div>
+                        <button onclick="testEndpoint('GET', '/api/billing/invoices')">Get All Invoices</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method post">POST</span>
+                            <span class="url">/api/billing/invoices</span>
+                        </div>
+                        <label class="label">Request Body (JSON)</label>
+                        <textarea id="billing_create_body">{"patientId":"PATIENT_ID_HERE","items":[{"description":"Consultation","amount":150}],"dueDate":"2025-10-30"}</textarea>
+                        <button onclick="testEndpoint('POST', '/api/billing/invoices', JSON.parse(document.getElementById('billing_create_body').value))">Create Invoice</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/billing/invoices/:id</span>
+                        </div>
+                        <label class="label">Invoice ID</label>
+                        <input type="text" id="invoice_id" placeholder="Enter invoice ID">
+                        <button onclick="testEndpoint('GET', '/api/billing/invoices/' + document.getElementById('invoice_id').value)">Get Invoice by ID</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method post">POST</span>
+                            <span class="url">/api/billing/payments</span>
+                        </div>
+                        <label class="label">Request Body (JSON)</label>
+                        <textarea id="billing_payment_body">{"invoiceId":"INVOICE_ID_HERE","amount":150,"paymentMethod":"credit_card","transactionId":"TXN123"}</textarea>
+                        <button onclick="testEndpoint('POST', '/api/billing/payments', JSON.parse(document.getElementById('billing_payment_body').value))">Record Payment</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clinical Notes Endpoints -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <h3>📋 Clinical Notes</h3>
+                    <p>Patient clinical documentation</p>
+                </div>
+                <div class="endpoint-content">
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/clinical-notes</span>
+                        </div>
+                        <label class="label">Patient ID (optional)</label>
+                        <input type="text" id="notes_patient_id" placeholder="Filter by patient ID">
+                        <button onclick="testEndpoint('GET', '/api/clinical-notes' + (document.getElementById('notes_patient_id').value ? '?patientId=' + document.getElementById('notes_patient_id').value : ''))">Get Clinical Notes</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method post">POST</span>
+                            <span class="url">/api/clinical-notes</span>
+                        </div>
+                        <label class="label">Request Body (JSON)</label>
+                        <textarea id="notes_create_body">{"patientId":"PATIENT_ID_HERE","appointmentId":"APPOINTMENT_ID_HERE","noteType":"soap","content":"Subjective: Patient reports...\nObjective: Examination shows...\nAssessment: Diagnosis...\nPlan: Treatment plan..."}</textarea>
+                        <button onclick="testEndpoint('POST', '/api/clinical-notes', JSON.parse(document.getElementById('notes_create_body').value))">Create Clinical Note</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/clinical-notes/:id</span>
+                        </div>
+                        <label class="label">Note ID</label>
+                        <input type="text" id="note_id" placeholder="Enter note ID">
+                        <button onclick="testEndpoint('GET', '/api/clinical-notes/' + document.getElementById('note_id').value)">Get Note by ID</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method put">PUT</span>
+                            <span class="url">/api/clinical-notes/:id</span>
+                        </div>
+                        <label class="label">Note ID</label>
+                        <input type="text" id="note_update_id" placeholder="Enter note ID">
+                        <label class="label">Update Data (JSON)</label>
+                        <textarea id="notes_update_body">{"content":"Updated note content..."}</textarea>
+                        <button onclick="testEndpoint('PUT', '/api/clinical-notes/' + document.getElementById('note_update_id').value, JSON.parse(document.getElementById('notes_update_body').value))">Update Note</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insurance Endpoints -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <h3>🏥 Insurance</h3>
+                    <p>Insurance claims management</p>
+                </div>
+                <div class="endpoint-content">
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/insurance</span>
+                        </div>
+                        <button onclick="testEndpoint('GET', '/api/insurance')">Get All Insurance Records</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method post">POST</span>
+                            <span class="url">/api/insurance</span>
+                        </div>
+                        <label class="label">Request Body (JSON)</label>
+                        <textarea id="insurance_create_body">{"patientId":"PATIENT_ID_HERE","provider":"Blue Cross","policyNumber":"POLICY123","groupNumber":"GROUP456","coverageType":"primary"}</textarea>
+                        <button onclick="testEndpoint('POST', '/api/insurance', JSON.parse(document.getElementById('insurance_create_body').value))">Create Insurance Record</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method post">POST</span>
+                            <span class="url">/api/insurance/claims</span>
+                        </div>
+                        <label class="label">Request Body (JSON)</label>
+                        <textarea id="insurance_claim_body">{"insuranceId":"INSURANCE_ID_HERE","appointmentId":"APPOINTMENT_ID_HERE","claimAmount":200,"serviceDate":"2025-10-10","diagnosisCodes":["M54.5"]}</textarea>
+                        <button onclick="testEndpoint('POST', '/api/insurance/claims', JSON.parse(document.getElementById('insurance_claim_body').value))">Submit Insurance Claim</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messaging Endpoints -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <h3>💬 Messaging</h3>
+                    <p>Internal messaging system</p>
+                </div>
+                <div class="endpoint-content">
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/messaging</span>
+                        </div>
+                        <button onclick="testEndpoint('GET', '/api/messaging')">Get All Messages</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method post">POST</span>
+                            <span class="url">/api/messaging</span>
+                        </div>
+                        <label class="label">Request Body (JSON)</label>
+                        <textarea id="messaging_create_body">{"recipientId":"USER_ID_HERE","subject":"Test Message","body":"This is a test message","priority":"normal"}</textarea>
+                        <button onclick="testEndpoint('POST', '/api/messaging', JSON.parse(document.getElementById('messaging_create_body').value))">Send Message</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method put">PUT</span>
+                            <span class="url">/api/messaging/:id/read</span>
+                        </div>
+                        <label class="label">Message ID</label>
+                        <input type="text" id="message_read_id" placeholder="Enter message ID">
+                        <button onclick="testEndpoint('PUT', '/api/messaging/' + document.getElementById('message_read_id').value + '/read')">Mark as Read</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Endpoints -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <h3>📊 Reports</h3>
+                    <p>Analytics and reporting</p>
+                </div>
+                <div class="endpoint-content">
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/reports/appointments</span>
+                        </div>
+                        <label class="label">Start Date</label>
+                        <input type="date" id="report_start" value="2025-10-01">
+                        <label class="label">End Date</label>
+                        <input type="date" id="report_end" value="2025-10-31">
+                        <button onclick="testEndpoint('GET', '/api/reports/appointments?startDate=' + document.getElementById('report_start').value + '&endDate=' + document.getElementById('report_end').value)">Get Appointment Report</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/reports/revenue</span>
+                        </div>
+                        <label class="label">Start Date</label>
+                        <input type="date" id="revenue_start" value="2025-10-01">
+                        <label class="label">End Date</label>
+                        <input type="date" id="revenue_end" value="2025-10-31">
+                        <button onclick="testEndpoint('GET', '/api/reports/revenue?startDate=' + document.getElementById('revenue_start').value + '&endDate=' + document.getElementById('revenue_end').value)">Get Revenue Report</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/api/reports/practitioners</span>
+                        </div>
+                        <button onclick="testEndpoint('GET', '/api/reports/practitioners')">Get Practitioner Performance</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Check -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <h3>💊 System</h3>
+                    <p>System health and status</p>
+                </div>
+                <div class="endpoint-content">
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/health</span>
+                        </div>
+                        <button onclick="testEndpoint('GET', '/health')">Health Check</button>
+                    </div>
+
+                    <div class="endpoint-item">
+                        <div class="method-url">
+                            <span class="method get">GET</span>
+                            <span class="url">/</span>
+                        </div>
+                        <button onclick="testEndpoint('GET', '/')">API Root</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Response Panel -->
+        <div class="response-panel">
+            <div class="response-header">
+                <h3>📡 Response Log</h3>
+                <button onclick="clearResponses()">Clear All</button>
+            </div>
+            <div class="response-content" id="responseLog">
+                <div class="no-responses">No responses yet. Test an endpoint to see results here.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let authToken = null;
+        let responses = [];
+
+        function getBaseUrl() {
+            return document.getElementById('apiBaseUrl').value.trim();
+        }
+
+        function updateAuthStatus() {
+            const statusElement = document.getElementById('authStatus');
+            if (authToken) {
+                statusElement.textContent = '🔒 Authenticated';
+                statusElement.className = 'auth-status authenticated';
+            } else {
+                statusElement.textContent = '🔓 Not Authenticated';
+                statusElement.className = 'auth-status unauthenticated';
+            }
+        }
+
+        async function quickLogin() {
+            const email = document.getElementById('quickEmail').value;
+            const password = document.getElementById('quickPassword').value;
+
+            try {
+                const response = await fetch(`${getBaseUrl()}/api/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.token) {
+                    authToken = data.token;
+                    alert('✅ Login successful!');
+                    updateAuthStatus();
+                    logResponse('POST', '/api/auth/login', response.status, data, 0);
+                } else {
+                    alert('❌ Login failed: ' + (data.error || 'Unknown error'));
+                    logResponse('POST', '/api/auth/login', response.status, data, 0);
+                }
+            } catch (error) {
+                alert('❌ Login error: ' + error.message);
+            }
+        }
+
+        function logout() {
+            authToken = null;
+            updateAuthStatus();
+            alert('🚪 Logged out');
+        }
+
+        async function testEndpoint(method, endpoint, body = null) {
+            const startTime = Date.now();
+            const url = getBaseUrl() + endpoint;
+
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                };
+
+                if (authToken) {
+                    options.headers['Authorization'] = `Bearer ${authToken}`;
+                }
+
+                if (body && (method === 'POST' || method === 'PUT')) {
+                    options.body = JSON.stringify(body);
+                }
+
+                const response = await fetch(url, options);
+                const responseTime = Date.now() - startTime;
+
+                let data;
+                const contentType = response.headers.get('content-type');
+                if (contentType && contentType.includes('application/json')) {
+                    data = await response.json();
+                } else {
+                    data = await response.text();
+                }
+
+                logResponse(method, endpoint, response.status, data, responseTime);
+            } catch (error) {
+                const responseTime = Date.now() - startTime;
+                logResponse(method, endpoint, 0, { error: error.message }, responseTime);
+            }
+        }
+
+        function logResponse(method, endpoint, status, data, responseTime) {
+            const response = {
+                method,
+                endpoint,
+                status,
+                data,
+                responseTime,
+                timestamp: new Date().toLocaleTimeString()
+            };
+
+            responses.unshift(response);
+            renderResponses();
+        }
+
+        function renderResponses() {
+            const logElement = document.getElementById('responseLog');
+
+            if (responses.length === 0) {
+                logElement.innerHTML = '<div class="no-responses">No responses yet. Test an endpoint to see results here.</div>';
+                return;
+            }
+
+            logElement.innerHTML = responses.map((resp, index) => {
+                const isError = resp.status === 0 || resp.status >= 400;
+                const statusClass = isError ? 'error' : 'success';
+
+                return `
+                    <div class="response-item ${statusClass}">
+                        <div class="response-meta">
+                            <span class="method ${resp.method.toLowerCase()}">${resp.method}</span>
+                            <span class="url">${resp.endpoint}</span>
+                            <span class="status-badge ${statusClass}">
+                                ${resp.status === 0 ? 'NETWORK ERROR' : `${resp.status} ${resp.status >= 200 && resp.status < 300 ? 'SUCCESS' : 'ERROR'}`}
+                            </span>
+                            <span class="response-time">⏱️ ${resp.responseTime}ms</span>
+                            <span class="response-time">🕒 ${resp.timestamp}</span>
+                        </div>
+                        <div class="response-body">${JSON.stringify(resp.data, null, 2)}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function clearResponses() {
+            responses = [];
+            renderResponses();
+        }
+
+        // Initialize
+        updateAuthStatus();
+    </script>
+</body>
+</html>

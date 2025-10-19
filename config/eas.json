@@ -1,0 +1,126 @@
+{
+  "cli": {
+    "version": ">= 5.2.0",
+    "requireCommit": true,
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "ios": {
+        "resourceClass": "m-medium",
+        "simulator": true,
+        "buildConfiguration": "Debug"
+      },
+      "android": {
+        "resourceClass": "medium",
+        "withoutCredentials": true,
+        "gradleCommand": ":app:assembleDebug"
+      },
+      "channel": "development"
+    },
+    "preview": {
+      "distribution": "internal",
+      "ios": {
+        "resourceClass": "m-medium",
+        "simulator": false,
+        "buildConfiguration": "Release"
+      },
+      "android": {
+        "resourceClass": "medium",
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
+      },
+      "channel": "preview"
+    },
+    "production": {
+      "ios": {
+        "resourceClass": "m-large",
+        "simulator": false,
+        "buildConfiguration": "Release",
+        "autoIncrement": "buildNumber"
+      },
+      "android": {
+        "resourceClass": "large",
+        "buildType": "aab",
+        "autoIncrement": "versionCode"
+      },
+      "channel": "production"
+    },
+    "production-ios": {
+      "extends": "production",
+      "ios": {
+        "resourceClass": "m-large",
+        "simulator": false,
+        "buildConfiguration": "Release",
+        "autoIncrement": "buildNumber",
+        "image": "latest"
+      }
+    },
+    "production-android": {
+      "extends": "production", 
+      "android": {
+        "resourceClass": "large",
+        "buildType": "aab",
+        "autoIncrement": "versionCode",
+        "image": "latest"
+      }
+    },
+    "tv-development": {
+      "extends": "development",
+      "ios": {
+        "resourceClass": "m-medium",
+        "simulator": true,
+        "buildConfiguration": "Debug",
+        "tvos": true
+      },
+      "android": {
+        "resourceClass": "medium",
+        "tv": true,
+        "gradleCommand": ":app:assembleDebug"
+      }
+    },
+    "tv-production": {
+      "extends": "production",
+      "ios": {
+        "resourceClass": "m-large", 
+        "simulator": false,
+        "buildConfiguration": "Release",
+        "tvos": true,
+        "autoIncrement": "buildNumber"
+      },
+      "android": {
+        "resourceClass": "large",
+        "buildType": "aab",
+        "tv": true,
+        "autoIncrement": "versionCode"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appleId": "your-apple-id@example.com",
+        "ascAppId": "123456789",
+        "appleTeamId": "YOUR_TEAM_ID"
+      },
+      "android": {
+        "serviceAccountKeyPath": "./service-account-key.json",
+        "track": "production",
+        "releaseStatus": "completed"
+      }
+    },
+    "preview": {
+      "ios": {
+        "appleId": "your-apple-id@example.com", 
+        "ascAppId": "123456789",
+        "appleTeamId": "YOUR_TEAM_ID"
+      },
+      "android": {
+        "serviceAccountKeyPath": "./service-account-key.json",
+        "track": "alpha"
+      }
+    }
+  }
+}

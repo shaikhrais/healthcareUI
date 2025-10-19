@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Gallery - Jane App Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .nav {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .page-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .page-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .page-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        .page-info {
+            padding: 20px;
+        }
+
+        .page-title {
+            font-size: 1.2em;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .page-url {
+            font-size: 0.85em;
+            color: #666;
+            word-break: break-all;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .page-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9em;
+        }
+
+        .stat {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .view-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-link {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+
+        .view-link:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📄 Page Gallery</h1>
+        <p>Visual documentation of all extracted pages</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+    <div class="container">
+        <div class="gallery">
+
+            <div class="page-card">
+                <img src="../output/account/screenshot.png" alt="account" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Account</div>
+                    <div class="page-url">https://burloxfordcollege.janeapp.com/account#identity_login</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">10</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">95</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">221KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/account/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/account/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/account_documents/screenshot.png" alt="account_documents" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Account Documents</div>
+                    <div class="page-url">account_documents</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/account_documents/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/account_documents/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/account_facebook_login/screenshot.png" alt="account_facebook_login" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Account Facebook Login</div>
+                    <div class="page-url">account_facebook_login</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/account_facebook_login/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/account_facebook_login/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/account_history/screenshot.png" alt="account_history" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Account History</div>
+                    <div class="page-url">account_history</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/account_history/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/account_history/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/account_identity_login/screenshot.png" alt="account_identity_login" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Account Identity Login</div>
+                    <div class="page-url">account_identity_login</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/account_identity_login/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/account_identity_login/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/account_mfa_verification/screenshot.png" alt="account_mfa_verification" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Account Mfa Verification</div>
+                    <div class="page-url">account_mfa_verification</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/account_mfa_verification/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/account_mfa_verification/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/account_reminder_prefs/screenshot.png" alt="account_reminder_prefs" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Account Reminder Prefs</div>
+                    <div class="page-url">account_reminder_prefs</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/account_reminder_prefs/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/account_reminder_prefs/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/account_sessions/screenshot.png" alt="account_sessions" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Account Sessions</div>
+                    <div class="page-url">account_sessions</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/account_sessions/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/account_sessions/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/account_time_zone/screenshot.png" alt="account_time_zone" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Account Time Zone</div>
+                    <div class="page-url">account_time_zone</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/account_time_zone/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/account_time_zone/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin/screenshot.png" alt="admin" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin</div>
+                    <div class="page-url">https://burloxfordcollege.janeapp.com/admin#today</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">22</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">272</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">112KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_community_platforms/screenshot.png" alt="admin_community_platforms" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Community Platforms</div>
+                    <div class="page-url">admin_community_platforms</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_community_platforms/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_community_platforms/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_company/screenshot.png" alt="admin_company" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Company</div>
+                    <div class="page-url">admin_company</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_company/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_company/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_help/screenshot.png" alt="admin_help" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Help</div>
+                    <div class="page-url">admin_help</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_help/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_help/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_panes/screenshot.png" alt="admin_panes" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Panes</div>
+                    <div class="page-url">admin_panes</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_panes/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_panes/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_reload/screenshot.png" alt="admin_reload" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Reload</div>
+                    <div class="page-url">admin_reload</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_reload/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_reload/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_reports_activity_login_session_id=269/screenshot.png" alt="admin_reports_activity_login_session_id=269" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Reports Activity Login Session Id=269</div>
+                    <div class="page-url">admin_reports_activity_login_session_id=269</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_reports_activity_login_session_id=269/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_reports_activity_login_session_id=269/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_schedule_2025-10-05/screenshot.png" alt="admin_schedule_2025-10-05" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Schedule 2025-10-05</div>
+                    <div class="page-url">admin_schedule_2025-10-05</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_schedule_2025-10-05/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_schedule_2025-10-05/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_schedule_2025-10-07/screenshot.png" alt="admin_schedule_2025-10-07" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Schedule 2025-10-07</div>
+                    <div class="page-url">admin_schedule_2025-10-07</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_schedule_2025-10-07/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_schedule_2025-10-07/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_schedule_2025-10-08/screenshot.png" alt="admin_schedule_2025-10-08" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Schedule 2025-10-08</div>
+                    <div class="page-url">admin_schedule_2025-10-08</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_schedule_2025-10-08/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_schedule_2025-10-08/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_schedule_2025-10-10/screenshot.png" alt="admin_schedule_2025-10-10" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Schedule 2025-10-10</div>
+                    <div class="page-url">admin_schedule_2025-10-10</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_schedule_2025-10-10/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_schedule_2025-10-10/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_schedule_2025-10-11/screenshot.png" alt="admin_schedule_2025-10-11" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Schedule 2025-10-11</div>
+                    <div class="page-url">admin_schedule_2025-10-11</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_schedule_2025-10-11/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_schedule_2025-10-11/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_schedule_staff_13/screenshot.png" alt="admin_schedule_staff_13" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Schedule Staff 13</div>
+                    <div class="page-url">admin_schedule_staff_13</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_schedule_staff_13/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_schedule_staff_13/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_schedule_staff_13_2025-10-05_2025-10-11/screenshot.png" alt="admin_schedule_staff_13_2025-10-05_2025-10-11" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Schedule Staff 13 2025-10-05 2025-10-11</div>
+                    <div class="page-url">admin_schedule_staff_13_2025-10-05_2025-10-11</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_schedule_staff_13_2025-10-05_2025-10-11/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_schedule_staff_13_2025-10-05_2025-10-11/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_sensitivity/screenshot.png" alt="admin_sensitivity" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Sensitivity</div>
+                    <div class="page-url">admin_sensitivity</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_sensitivity/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_sensitivity/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_tasks/screenshot.png" alt="admin_tasks" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Tasks</div>
+                    <div class="page-url">admin_tasks</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_tasks/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_tasks/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/admin_today/screenshot.png" alt="admin_today" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Admin Today</div>
+                    <div class="page-url">admin_today</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/admin_today/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/admin_today/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/auth_begin_facebook_77074_user_id=14&workflow=link&/screenshot.png" alt="auth_begin_facebook_77074_user_id=14&workflow=link&" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Auth Begin Facebook 77074 User Id=14&Workflow=Link&</div>
+                    <div class="page-url">auth_begin_facebook_77074_user_id=14&workflow=link&</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/auth_begin_facebook_77074_user_id=14&workflow=link&/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/auth_begin_facebook_77074_user_id=14&workflow=link&/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/auth_begin_twitter_77074_user_id=14&workflow=link&/screenshot.png" alt="auth_begin_twitter_77074_user_id=14&workflow=link&" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Auth Begin Twitter 77074 User Id=14&Workflow=Link&</div>
+                    <div class="page-url">auth_begin_twitter_77074_user_id=14&workflow=link&</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/auth_begin_twitter_77074_user_id=14&workflow=link&/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/auth_begin_twitter_77074_user_id=14&workflow=link&/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/home/screenshot.png" alt="home" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Home</div>
+                    <div class="page-url">home</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/home/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/home/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <img src="../output/ical_null/screenshot.png" alt="ical_null" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3ENo Screenshot%3C/text%3E%3C/svg%3E'">
+                <div class="page-info">
+                    <div class="page-title">Ical Null</div>
+                    <div class="page-url">ical_null</div>
+                    <div class="page-stats">
+                        <div class="stat">
+                            <div class="stat-label">API Calls</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Network</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">HTML Size</div>
+                            <div class="stat-value">0KB</div>
+                        </div>
+                    </div>
+                    <div class="view-links">
+                        <a href="../output/ical_null/page.html" class="view-link" target="_blank">View HTML</a>
+                        <a href="../output/ical_null/api-calls.json" class="view-link" target="_blank">APIs</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

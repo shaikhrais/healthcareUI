@@ -1,0 +1,27 @@
+{
+  "testSuiteInfo": {
+    "version": "2.0.0",
+    "timestamp": "2025-10-15T10:51:03.671Z",
+    "baseUrl": "http://localhost:3001",
+    "environment": "development"
+  },
+  "summary": {
+    "totalTests": 0,
+    "passedTests": 0,
+    "failedTests": 0,
+    "averageResponseTime": 0,
+    "totalDuration": 29462.231900000002,
+    "performanceScore": 0
+  },
+  "tests": [
+    {
+      "name": "Test Suite",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": "❌ Server failed to become ready within timeout period",
+      "timestamp": "2025-10-15T10:51:33.134Z"
+    }
+  ],
+  "performanceMetrics": null,
+  "recommendations": []
+}

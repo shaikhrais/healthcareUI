@@ -1,0 +1,292 @@
+{
+  "testSuiteInfo": {
+    "version": "2.0.0",
+    "timestamp": "2025-10-15T10:58:38.677Z",
+    "baseUrl": "http://localhost:3001",
+    "environment": "development"
+  },
+  "summary": {
+    "totalTests": 15,
+    "passedTests": 3,
+    "failedTests": 12,
+    "averageResponseTime": 459,
+    "totalDuration": 2419.0434,
+    "performanceScore": 34
+  },
+  "tests": [
+    {
+      "name": "Basic Health Check",
+      "status": "PASSED",
+      "responseTime": 22,
+      "details": {
+        "status": "healthy",
+        "timestamp": "2025-10-15T10:58:38.756Z",
+        "uptime": 261.1695998,
+        "version": "1.0.0",
+        "checks": {
+          "database": {
+            "status": "healthy",
+            "duration": 10,
+            "timestamp": "2025-10-15T10:58:38.755Z",
+            "details": {
+              "status": "healthy",
+              "connection": "active",
+              "readyState": 1,
+              "pingTime": 1,
+              "database": "test",
+              "collections": 12,
+              "dataSize": "0.00 MB",
+              "indexSize": "0.28 MB"
+            }
+          },
+          "cache": {
+            "status": "healthy",
+            "duration": 0,
+            "timestamp": "2025-10-15T10:58:38.755Z",
+            "details": {
+              "status": "disabled",
+              "reason": "Cache not configured"
+            }
+          },
+          "external-services": {
+            "status": "healthy",
+            "duration": 0,
+            "timestamp": "2025-10-15T10:58:38.756Z",
+            "details": {
+              "status": "healthy",
+              "services": {
+                "twilio": {
+                  "status": "not-configured",
+                  "configured": false
+                },
+                "sendgrid": {
+                  "status": "not-configured",
+                  "configured": false
+                },
+                "stripe": {
+                  "status": "not-configured",
+                  "configured": false
+                }
+              }
+            }
+          },
+          "system": {
+            "status": "healthy",
+            "duration": 0,
+            "timestamp": "2025-10-15T10:58:38.756Z",
+            "details": {
+              "status": "unhealthy",
+              "uptime": 261.1689829,
+              "memory": {
+                "usage": 0.8979255592860035,
+                "heapUsed": "51.97 MB",
+                "heapTotal": "57.88 MB",
+                "healthy": false
+              },
+              "process": {
+                "pid": 10252,
+                "version": "v22.19.0",
+                "platform": "win32",
+                "arch": "x64"
+              }
+            }
+          },
+          "api": {
+            "status": "healthy",
+            "duration": 0,
+            "timestamp": "2025-10-15T10:58:38.756Z",
+            "details": {
+              "status": "healthy",
+              "requests": {
+                "total": 274,
+                "errors": 0,
+                "errorRate": 0,
+                "healthy": true
+              },
+              "receivingRequests": true
+            }
+          }
+        }
+      },
+      "timestamp": "2025-10-15T10:58:38.762Z"
+    },
+    {
+      "name": "Performance Health Check",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "You have exceeded the rate limit. Please try again later."
+      },
+      "timestamp": "2025-10-15T10:58:38.771Z"
+    },
+    {
+      "name": "Database Health Check",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Cannot GET /health/database"
+      },
+      "timestamp": "2025-10-15T10:58:38.778Z"
+    },
+    {
+      "name": "Memory Health Check",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Cannot GET /health/memory"
+      },
+      "timestamp": "2025-10-15T10:58:38.784Z"
+    },
+    {
+      "name": "Response Time - API Root",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "You have exceeded the rate limit. Please try again later."
+      },
+      "timestamp": "2025-10-15T10:58:38.793Z"
+    },
+    {
+      "name": "Response Time - Health Endpoint",
+      "status": "PASSED",
+      "responseTime": 19,
+      "details": {
+        "statusCode": 200,
+        "responseTime": "19ms",
+        "threshold": "< 500ms"
+      },
+      "timestamp": "2025-10-15T10:58:38.812Z"
+    },
+    {
+      "name": "Response Time - Performance Metrics",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "You have exceeded the rate limit. Please try again later."
+      },
+      "timestamp": "2025-10-15T10:58:38.817Z"
+    },
+    {
+      "name": "Response Time - Authentication Check",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "You have exceeded the rate limit. Please try again later."
+      },
+      "timestamp": "2025-10-15T10:58:38.827Z"
+    },
+    {
+      "name": "Concurrent Requests Load Test",
+      "status": "FAILED",
+      "responseTime": 51,
+      "details": {
+        "concurrentRequests": 20,
+        "successful": 0,
+        "failed": 20,
+        "successRate": "0.00%",
+        "throughput": "0.00 req/s",
+        "totalTime": "51ms"
+      },
+      "timestamp": "2025-10-15T10:58:38.878Z"
+    },
+    {
+      "name": "Gradual Load Stress Test",
+      "status": "FAILED",
+      "responseTime": 2114,
+      "details": {
+        "loadLevels": [
+          {
+            "load": 5,
+            "successful": 0,
+            "throughput": "0.00",
+            "responseTime": 8
+          },
+          {
+            "load": 10,
+            "successful": 0,
+            "throughput": "0.00",
+            "responseTime": 26
+          },
+          {
+            "load": 15,
+            "successful": 0,
+            "throughput": "0.00",
+            "responseTime": 41
+          },
+          {
+            "load": 20,
+            "successful": 0,
+            "throughput": "0.00",
+            "responseTime": 27
+          }
+        ],
+        "averageThroughput": "0.00 req/s",
+        "threshold": "> 100 req/s"
+      },
+      "timestamp": "2025-10-15T10:58:40.993Z"
+    },
+    {
+      "name": "Performance Metrics Endpoint",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 429"
+      },
+      "timestamp": "2025-10-15T10:58:40.996Z"
+    },
+    {
+      "name": "Cache Performance Test",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 429"
+      },
+      "timestamp": "2025-10-15T10:58:40.998Z"
+    },
+    {
+      "name": "Cache Clear Functionality",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 429"
+      },
+      "timestamp": "2025-10-15T10:58:41.001Z"
+    },
+    {
+      "name": "404 Error Handling",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 429"
+      },
+      "timestamp": "2025-10-15T10:58:41.004Z"
+    },
+    {
+      "name": "Rate Limiting Response",
+      "status": "PASSED",
+      "responseTime": 89,
+      "details": {
+        "totalRequests": 50,
+        "rateLimitedResponses": 50,
+        "rateLimitingActive": true,
+        "note": "Rate limiting is working"
+      },
+      "timestamp": "2025-10-15T10:58:41.093Z"
+    }
+  ],
+  "performanceMetrics": null,
+  "recommendations": [
+    {
+      "category": "Reliability",
+      "priority": "High",
+      "issue": "12 tests failed",
+      "recommendation": "Review failed tests and fix underlying issues before deployment"
+    },
+    {
+      "category": "Overall Performance",
+      "priority": "High",
+      "issue": "Low performance score (34/100)",
+      "recommendation": "Implement comprehensive performance optimization including caching, compression, and database optimization"
+    }
+  ]
+}

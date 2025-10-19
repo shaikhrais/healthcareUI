@@ -1,0 +1,214 @@
+version: '3.8'
+
+services:
+  # Healthcare UI Application
+  healthcare-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: healthcare-ui-app
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    environment:
+      - NODE_ENV=production
+      - HEALTHCARE_ENV=local-docker
+      - EXPO_PUBLIC_API_URL=https://api.healthcare.localhost
+      - EXPO_PUBLIC_ENCRYPTION_KEY=healthcare-local-key-2025
+    volumes:
+      - healthcare-logs:/var/log/nginx
+    networks:
+      - healthcare-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "healthcare.service=ui"
+      - "healthcare.compliance=hipaa"
+      - "healthcare.environment=local-docker"
+    depends_on:
+      - healthcare-proxy
+
+  # Nginx Reverse Proxy with SSL
+  healthcare-proxy:
+    image: nginx:alpine
+    container_name: healthcare-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deployment/nginx-proxy.conf:/etc/nginx/nginx.conf:ro
+      - ./deployment/ssl:/etc/nginx/ssl:ro
+      - healthcare-proxy-logs:/var/log/nginx
+    networks:
+      - healthcare-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/proxy-health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    labels:
+      - "healthcare.service=proxy"
+      - "healthcare.role=load-balancer"
+
+  # Healthcare API Mock (for local development)
+  healthcare-api:
+    image: node:18-alpine
+    container_name: healthcare-api-mock
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=development
+      - PORT=8080
+      - CORS_ORIGIN=http://localhost:3000
+    volumes:
+      - ./scripts/mock-api.js:/app/server.js:ro
+    working_dir: /app
+    command: node server.js
+    networks:
+      - healthcare-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    labels:
+      - "healthcare.service=api-mock"
+      - "healthcare.environment=development"
+
+  # Redis for Session Management (HIPAA Compliant)
+  healthcare-redis:
+    image: redis:7-alpine
+    container_name: healthcare-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - healthcare-redis-data:/data
+      - ./deployment/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    command: redis-server /usr/local/etc/redis/redis.conf
+    networks:
+      - healthcare-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    labels:
+      - "healthcare.service=cache"
+      - "healthcare.compliance=encrypted"
+
+  # PostgreSQL Database (HIPAA Compliant)
+  healthcare-db:
+    image: postgres:15-alpine
+    container_name: healthcare-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=healthcare_local
+      - POSTGRES_USER=healthcare_user
+      - POSTGRES_PASSWORD=secure_healthcare_password_2025
+      - POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256
+    volumes:
+      - healthcare-db-data:/var/lib/postgresql/data
+      - ./deployment/init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - healthcare-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U healthcare_user -d healthcare_local"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    labels:
+      - "healthcare.service=database"
+      - "healthcare.compliance=encrypted"
+
+  # Monitoring and Logging
+  healthcare-monitor:
+    image: prom/prometheus:latest
+    container_name: healthcare-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deployment/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - healthcare-monitoring-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+    networks:
+      - healthcare-network
+    labels:
+      - "healthcare.service=monitoring"
+      - "healthcare.role=metrics"
+
+  # Log Aggregation
+  healthcare-logs:
+    image: grafana/loki:latest
+    container_name: healthcare-loki
+    restart: unless-stopped
+    ports:
+      - "3100:3100"
+    volumes:
+      - healthcare-loki-data:/loki
+      - ./deployment/loki-config.yml:/etc/loki/local-config.yaml:ro
+    command: -config.file=/etc/loki/local-config.yaml
+    networks:
+      - healthcare-network
+    labels:
+      - "healthcare.service=logging"
+      - "healthcare.compliance=audit-trail"
+
+networks:
+  healthcare-network:
+    driver: bridge
+    labels:
+      - "healthcare.network=secure"
+      - "healthcare.compliance=isolated"
+
+volumes:
+  healthcare-db-data:
+    driver: local
+    labels:
+      - "healthcare.data=database"
+      - "healthcare.compliance=encrypted"
+  
+  healthcare-redis-data:
+    driver: local
+    labels:
+      - "healthcare.data=cache"
+      - "healthcare.compliance=temporary"
+  
+  healthcare-logs:
+    driver: local
+    labels:
+      - "healthcare.data=logs"
+      - "healthcare.compliance=audit-trail"
+  
+  healthcare-proxy-logs:
+    driver: local
+    labels:
+      - "healthcare.data=proxy-logs"
+      - "healthcare.compliance=access-logs"
+  
+  healthcare-monitoring-data:
+    driver: local
+    labels:
+      - "healthcare.data=metrics"
+      - "healthcare.retention=30-days"
+  
+  healthcare-loki-data:
+    driver: local
+    labels:
+      - "healthcare.data=log-aggregation"
+      - "healthcare.compliance=hipaa-logs"

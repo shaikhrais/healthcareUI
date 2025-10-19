@@ -1,0 +1,68 @@
+{
+  "total": 24,
+  "passed": 18,
+  "failed": 6,
+  "errors": [
+    {
+      "endpoint": "GET /api/appointments/today",
+      "error": "Request failed with status code 500",
+      "context": {
+        "status": 500,
+        "method": "GET",
+        "path": "/api/appointments/today"
+      },
+      "timestamp": "2025-10-10T00:16:00.003Z"
+    },
+    {
+      "endpoint": "GET /api/appointments/upcoming",
+      "error": "Request failed with status code 500",
+      "context": {
+        "status": 500,
+        "method": "GET",
+        "path": "/api/appointments/upcoming"
+      },
+      "timestamp": "2025-10-10T00:16:00.008Z"
+    },
+    {
+      "endpoint": "GET /api/schedule",
+      "error": "Request failed with status code 400",
+      "context": {
+        "status": 400,
+        "method": "GET",
+        "path": "/api/schedule"
+      },
+      "timestamp": "2025-10-10T00:16:00.011Z"
+    },
+    {
+      "endpoint": "GET /api/schedule/today",
+      "error": "Request failed with status code 404",
+      "context": {
+        "status": 404,
+        "method": "GET",
+        "path": "/api/schedule/today"
+      },
+      "timestamp": "2025-10-10T00:16:00.018Z"
+    },
+    {
+      "endpoint": "GET /api/schedule/availability",
+      "error": "Request failed with status code 404",
+      "context": {
+        "status": 404,
+        "method": "GET",
+        "path": "/api/schedule/availability"
+      },
+      "timestamp": "2025-10-10T00:16:00.023Z"
+    },
+    {
+      "endpoint": "GET /api/settings",
+      "error": "Request failed with status code 404",
+      "context": {
+        "status": 404,
+        "method": "GET",
+        "path": "/api/settings"
+      },
+      "timestamp": "2025-10-10T00:16:00.071Z"
+    }
+  ],
+  "timestamp": "2025-10-10T00:15:59.684Z"
+}

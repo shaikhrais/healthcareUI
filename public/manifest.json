@@ -1,0 +1,89 @@
+{
+  "short_name": "HealthCare",
+  "name": "HealthCare Management - Cross Platform",
+  "description": "Comprehensive healthcare management system for web, mobile, and TV platforms",
+  "icons": [
+    {
+      "src": "/assets/icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/adaptive-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "adaptive"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#667eea",
+  "background_color": "#ffffff",
+  "categories": ["health", "medical", "productivity"],
+  "lang": "en",
+  "scope": "/",
+  "id": "com.healthcare.management",
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.healthcare.management",
+      "id": "com.healthcare.management"
+    },
+    {
+      "platform": "itunes",
+      "url": "https://apps.apple.com/app/healthcare-management/id123456789",
+      "id": "123456789"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Patient Dashboard",
+      "short_name": "Patients",
+      "description": "Quick access to patient management",
+      "url": "/patients",
+      "icons": [
+        {
+          "src": "/assets/shortcuts/patients.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "short_name": "Schedule",
+      "description": "View and manage appointments",
+      "url": "/appointments",
+      "icons": [
+        {
+          "src": "/assets/shortcuts/appointments.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/screenshots/desktop.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "/assets/screenshots/mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ]
+}

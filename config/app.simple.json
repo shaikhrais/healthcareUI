@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "ExpoJane Healthcare",
+    "slug": "expo-jane-healthcare",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic", 
+    "scheme": "expojane",
+    "platforms": ["web"],
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

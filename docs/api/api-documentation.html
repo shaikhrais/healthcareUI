@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpoJane API Documentation - 225 Endpoints</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .filter-group button:hover {
+            background: #5568d3;
+        }
+
+        .endpoints {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .endpoint-group {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .group-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: #667eea;
+            transition: background 0.3s;
+        }
+
+        .group-header:hover {
+            background: #e9ecef;
+        }
+
+        .group-header .count {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .group-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .group-content.active {
+            max-height: 5000px;
+            transition: max-height 0.5s ease-in;
+        }
+
+        .endpoint {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: background 0.2s;
+        }
+
+        .endpoint:hover {
+            background: #f8f9fa;
+        }
+
+        .endpoint:last-child {
+            border-bottom: none;
+        }
+
+        .method {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85em;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .method.GET { background: #28a745; color: white; }
+        .method.POST { background: #007bff; color: white; }
+        .method.PUT { background: #ffc107; color: #333; }
+        .method.PATCH { background: #17a2b8; color: white; }
+        .method.DELETE { background: #dc3545; color: white; }
+
+        .path {
+            font-family: 'Courier New', monospace;
+            flex: 1;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .description {
+            color: #666;
+            flex: 1;
+            font-size: 0.9em;
+        }
+
+        .auth-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .auth-required {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .auth-public {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .role-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            background: #e7e7e7;
+            color: #333;
+        }
+
+        .search-highlight {
+            background: yellow;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .endpoint {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 ExpoJane API Documentation</h1>
+            <p>Comprehensive Healthcare Practice Management API</p>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalCount">225</h3>
+                    <p>Total Endpoints</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="publicCount">8</h3>
+                    <p>Public Endpoints</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="authCount">217</h3>
+                    <p>Auth Required</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="moduleCount">20</h3>
+                    <p>API Modules</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="filters">
+            <div class="filter-group">
+                <input type="text" id="searchInput" placeholder="Search endpoints..." />
+                <select id="methodFilter">
+                    <option value="">All Methods</option>
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                    <option value="PATCH">PATCH</option>
+                    <option value="DELETE">DELETE</option>
+                </select>
+                <select id="authFilter">
+                    <option value="">All Auth</option>
+                    <option value="true">Auth Required</option>
+                    <option value="false">Public</option>
+                </select>
+                <select id="moduleFilter">
+                    <option value="">All Modules</option>
+                </select>
+                <button onclick="clearFilters()">Clear Filters</button>
+            </div>
+        </div>
+
+        <div class="endpoints" id="endpointsContainer">
+            <!-- Endpoints will be loaded here dynamically -->
+        </div>
+    </div>
+
+    <script>
+        const apiData = {
+  "totalEndpoints": 225,
+  "endpoints": [
+    {"method": "POST","path": "/api/auth/register","description": "Register a new user","requiresAuth": false,"requiredRole": "none","routeFile": "auth.js"},
+    {"method": "POST","path": "/api/auth/login","description": "Login user","requiresAuth": false,"requiredRole": "none","routeFile": "auth.js"},
+    {"method": "GET","path": "/api/auth/me","description": "Get current user","requiresAuth": true,"requiredRole": "any","routeFile": "auth.js"},
+    {"method": "GET","path": "/api/appointments","description": "Get all appointments with filters","requiresAuth": true,"requiredRole": "any","routeFile": "appointments.js"},
+    {"method": "GET","path": "/api/appointments/:id","description": "Get single appointment","requiresAuth": true,"requiredRole": "any","routeFile": "appointments.js"},
+    {"method": "POST","path": "/api/appointments","description": "Create appointment","requiresAuth": true,"requiredRole": "any","routeFile": "appointments.js"},
+    {"method": "PUT","path": "/api/appointments/:id","description": "Update appointment","requiresAuth": true,"requiredRole": "any","routeFile": "appointments.js"},
+    {"method": "DELETE","path": "/api/appointments/:id","description": "Delete appointment","requiresAuth": true,"requiredRole": "any","routeFile": "appointments.js"},
+    {"method": "PATCH","path": "/api/appointments/:id/status","description": "Change appointment status","requiresAuth": true,"requiredRole": "any","routeFile": "appointments.js"},
+    {"method": "POST","path": "/api/appointments/check-availability","description": "Check availability for appointment","requiresAuth": true,"requiredRole": "any","routeFile": "appointments.js"},
+    {"method": "GET","path": "/api/appointments/available-slots","description": "Get available time slots","requiresAuth": true,"requiredRole": "any","routeFile": "appointments.js"},
+    {"method": "GET","path": "/api/appointments/schedule/range","description": "Get schedule for a date range","requiresAuth": true,"requiredRole": "any","routeFile": "appointments.js"},
+    {"method": "GET","path": "/api/schedule","description": "Get schedule for a specific date","requiresAuth": true,"requiredRole": "any","routeFile": "schedule.js"},
+    {"method": "GET","path": "/api/staff","description": "Get all staff/practitioners","requiresAuth": true,"requiredRole": "any","routeFile": "staff.js"},
+    {"method": "GET","path": "/api/staff/:id","description": "Get single staff member","requiresAuth": true,"requiredRole": "any","routeFile": "staff.js"},
+    {"method": "PUT","path": "/api/staff/:id/services","description": "Update staff member services","requiresAuth": true,"requiredRole": "any","routeFile": "staff.js"},
+    {"method": "GET","path": "/api/tasks","description": "Get all tasks","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "GET","path": "/api/tasks/my-tasks","description": "Get my tasks","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "GET","path": "/api/tasks/overdue","description": "Get overdue tasks","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "GET","path": "/api/tasks/due-soon","description": "Get tasks due soon","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "GET","path": "/api/tasks/category/:category","description": "Get tasks by category","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "GET","path": "/api/tasks/team","description": "Get team tasks","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "POST","path": "/api/tasks","description": "Create task","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "PUT","path": "/api/tasks/:id","description": "Update task","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "POST","path": "/api/tasks/:id/comments","description": "Add comment to task","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "POST","path": "/api/tasks/:id/subtasks","description": "Add subtask","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "PATCH","path": "/api/tasks/:id/subtasks/:subtaskId","description": "Toggle subtask completion","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "POST","path": "/api/tasks/:id/watchers","description": "Add watcher","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "DELETE","path": "/api/tasks/:id","description": "Delete task","requiresAuth": true,"requiredRole": "any","routeFile": "tasks.js"},
+    {"method": "GET","path": "/api/patients/search","description": "Search patients (autocomplete)","requiresAuth": true,"requiredRole": "any","routeFile": "patients.js"},
+    {"method": "GET","path": "/api/patients","description": "Get all patients","requiresAuth": true,"requiredRole": "any","routeFile": "patients.js"},
+    {"method": "POST","path": "/api/patients","description": "Create patient","requiresAuth": true,"requiredRole": "any","routeFile": "patients.js"},
+    {"method": "GET","path": "/api/patients/:id","description": "Get single patient","requiresAuth": true,"requiredRole": "any","routeFile": "patients.js"},
+    {"method": "PUT","path": "/api/patients/:id","description": "Update patient","requiresAuth": true,"requiredRole": "any","routeFile": "patients.js"},
+    {"method": "DELETE","path": "/api/patients/:id","description": "Soft delete patient","requiresAuth": true,"requiredRole": "any","routeFile": "patients.js"},
+    {"method": "GET","path": "/api/patients/:id/appointments","description": "Get patient's appointments","requiresAuth": true,"requiredRole": "any","routeFile": "patients.js"},
+    {"method": "GET","path": "/api/treatments","description": "Get all treatments","requiresAuth": true,"requiredRole": "any","routeFile": "treatments.js"},
+    {"method": "GET","path": "/api/treatments/:id","description": "Get single treatment","requiresAuth": true,"requiredRole": "any","routeFile": "treatments.js"},
+    {"method": "POST","path": "/api/treatments","description": "Create treatment","requiresAuth": true,"requiredRole": "any","routeFile": "treatments.js"},
+    {"method": "PUT","path": "/api/treatments/:id","description": "Update treatment","requiresAuth": true,"requiredRole": "any","routeFile": "treatments.js"},
+    {"method": "DELETE","path": "/api/treatments/:id","description": "Delete treatment (soft delete)","requiresAuth": true,"requiredRole": "any","routeFile": "treatments.js"},
+    {"method": "GET","path": "/api/shifts","description": "Get shifts with filters","requiresAuth": true,"requiredRole": "any","routeFile": "shifts.js"},
+    {"method": "GET","path": "/api/shifts/:id","description": "Get single shift","requiresAuth": true,"requiredRole": "any","routeFile": "shifts.js"},
+    {"method": "POST","path": "/api/shifts","description": "Create shift","requiresAuth": true,"requiredRole": "any","routeFile": "shifts.js"},
+    {"method": "POST","path": "/api/shifts/recurring","description": "Create recurring shifts","requiresAuth": true,"requiredRole": "any","routeFile": "shifts.js"},
+    {"method": "PUT","path": "/api/shifts/:id","description": "Update shift","requiresAuth": true,"requiredRole": "any","routeFile": "shifts.js"},
+    {"method": "PATCH","path": "/api/shifts/:id/cancel","description": "Cancel shift","requiresAuth": true,"requiredRole": "any","routeFile": "shifts.js"},
+    {"method": "DELETE","path": "/api/shifts/:id","description": "Delete shift","requiresAuth": true,"requiredRole": "any","routeFile": "shifts.js"},
+    {"method": "GET","path": "/api/shifts/:id/slots","description": "Get available time slots for a shift","requiresAuth": true,"requiredRole": "any","routeFile": "shifts.js"},
+    {"method": "GET","path": "/api/shifts/practitioner/:practitionerId","description": "Get practitioner's shifts for a date range","requiresAuth": true,"requiredRole": "any","routeFile": "shifts.js"},
+    {"method": "GET","path": "/api/waitlist","description": "Get waitlist entries","requiresAuth": true,"requiredRole": "any","routeFile": "waitlist.js"},
+    {"method": "GET","path": "/api/waitlist/:id","description": "Get single waitlist entry","requiresAuth": true,"requiredRole": "any","routeFile": "waitlist.js"},
+    {"method": "POST","path": "/api/waitlist","description": "Add to waitlist","requiresAuth": true,"requiredRole": "any","routeFile": "waitlist.js"},
+    {"method": "PUT","path": "/api/waitlist/:id","description": "Update waitlist entry","requiresAuth": true,"requiredRole": "any","routeFile": "waitlist.js"},
+    {"method": "PATCH","path": "/api/waitlist/:id/status","description": "Change status","requiresAuth": true,"requiredRole": "any","routeFile": "waitlist.js"},
+    {"method": "PATCH","path": "/api/waitlist/:id/notify","description": "Mark as notified","requiresAuth": true,"requiredRole": "any","routeFile": "waitlist.js"},
+    {"method": "DELETE","path": "/api/waitlist/:id","description": "Delete waitlist entry","requiresAuth": true,"requiredRole": "any","routeFile": "waitlist.js"},
+    {"method": "GET","path": "/api/waitlist/:id/matching-slots","description": "Find matching slots for waitlist entry","requiresAuth": true,"requiredRole": "any","routeFile": "waitlist.js"},
+    {"method": "GET","path": "/api/public/services","description": "Get available services for online booking","requiresAuth": false,"requiredRole": "none","routeFile": "public.js"},
+    {"method": "GET","path": "/api/public/practitioners","description": "Get available practitioners for a service","requiresAuth": false,"requiredRole": "none","routeFile": "public.js"},
+    {"method": "GET","path": "/api/public/available-dates","description": "Get available dates for a practitioner","requiresAuth": false,"requiredRole": "none","routeFile": "public.js"},
+    {"method": "GET","path": "/api/public/available-slots","description": "Get available time slots for a specific date","requiresAuth": false,"requiredRole": "none","routeFile": "public.js"},
+    {"method": "POST","path": "/api/public/register-patient","description": "Quick patient registration for online booking","requiresAuth": false,"requiredRole": "none","routeFile": "public.js"},
+    {"method": "POST","path": "/api/public/book","description": "Create booking (public)","requiresAuth": false,"requiredRole": "none","routeFile": "public.js"},
+    {"method": "GET","path": "/api/public/booking/:id","description": "Get booking confirmation","requiresAuth": false,"requiredRole": "none","routeFile": "public.js"},
+    {"method": "POST","path": "/api/public/booking/:id/cancel","description": "Cancel booking (public)","requiresAuth": false,"requiredRole": "none","routeFile": "public.js"},
+    {"method": "POST","path": "/api/seed","description": "Seed database with sample data","requiresAuth": true,"requiredRole": "any","routeFile": "seed.js"},
+    {"method": "POST","path": "/api/payments","description": "Process a new payment","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "payments.js"},
+    {"method": "POST","path": "/api/payments/stripe/confirm","description": "Confirm a Stripe payment","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "payments.js"},
+    {"method": "POST","path": "/api/payments/:id/refund","description": "Process a refund","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "payments.js"},
+    {"method": "GET","path": "/api/payments/:id","description": "Get payment details","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "payments.js"},
+    {"method": "GET","path": "/api/payments/patient/:patientId","description": "Get payment history for a patient","requiresAuth": true,"requiredRole": "admin_billing or practitioner with billing access","routeFile": "payments.js"},
+    {"method": "GET","path": "/api/payments/patient/:patientId/balance","description": "Get outstanding balance for a patient","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "payments.js"},
+    {"method": "GET","path": "/api/payments/:id/invoice","description": "Generate invoice for a payment","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "payments.js"},
+    {"method": "GET","path": "/api/payments/stats/daily","description": "Get daily payment statistics","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "payments.js"},
+    {"method": "GET","path": "/api/payments/stats/range","description": "Get payment statistics for a date range","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "payments.js"},
+    {"method": "GET","path": "/api/payments","description": "Get all payments (with pagination and filters)","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "payments.js"},
+    {"method": "POST","path": "/api/checkin","description": "Check in a patient for their appointment","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "checkin.js"},
+    {"method": "PATCH","path": "/api/checkin/:id/status","description": "Update check-in status","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "checkin.js"},
+    {"method": "POST","path": "/api/checkin/:id/vitals","description": "Add or update vital signs for a checked-in patient","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "checkin.js"},
+    {"method": "POST","path": "/api/checkin/:id/symptoms","description": "Add symptoms to check-in record","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "checkin.js"},
+    {"method": "GET","path": "/api/checkin/queue/:practitionerId","description": "Get waiting queue for a specific practitioner","requiresAuth": true,"requiredRole": "practitioner (own queue) or admin","routeFile": "checkin.js"},
+    {"method": "GET","path": "/api/checkin/waiting-room","description": "Get overall waiting room status","requiresAuth": true,"requiredRole": "practitioner_front_desk","routeFile": "checkin.js"},
+    {"method": "GET","path": "/api/checkin/today","description": "Get all check-ins for today","requiresAuth": true,"requiredRole": "practitioner_front_desk","routeFile": "checkin.js"},
+    {"method": "GET","path": "/api/checkin/stats/wait-time/:practitionerId","description": "Get average wait time statistics for a practitioner","requiresAuth": true,"requiredRole": "practitioner (own stats) or admin","routeFile": "checkin.js"},
+    {"method": "GET","path": "/api/checkin/:id","description": "Get specific check-in details","requiresAuth": true,"requiredRole": "any","routeFile": "checkin.js"},
+    {"method": "GET","path": "/api/checkin/patient/:patientId","description": "Get check-in history for a patient","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "checkin.js"},
+    {"method": "GET","path": "/api/notifications","description": "Get user's notifications with pagination","requiresAuth": true,"requiredRole": "any","routeFile": "notifications.js"},
+    {"method": "GET","path": "/api/notifications/unread-count","description": "Get count of unread notifications","requiresAuth": true,"requiredRole": "any","routeFile": "notifications.js"},
+    {"method": "GET","path": "/api/notifications/urgent","description": "Get urgent unread notifications","requiresAuth": true,"requiredRole": "any","routeFile": "notifications.js"},
+    {"method": "GET","path": "/api/notifications/type/:type","description": "Get notifications by type","requiresAuth": true,"requiredRole": "any","routeFile": "notifications.js"},
+    {"method": "PATCH","path": "/api/notifications/:id/read","description": "Mark a notification as read","requiresAuth": true,"requiredRole": "any","routeFile": "notifications.js"},
+    {"method": "PATCH","path": "/api/notifications/read-all","description": "Mark all notifications as read","requiresAuth": true,"requiredRole": "any","routeFile": "notifications.js"},
+    {"method": "DELETE","path": "/api/notifications/:id","description": "Delete a notification","requiresAuth": true,"requiredRole": "any","routeFile": "notifications.js"},
+    {"method": "DELETE","path": "/api/notifications/read","description": "Delete all read notifications","requiresAuth": true,"requiredRole": "any","routeFile": "notifications.js"},
+    {"method": "POST","path": "/api/notifications/test","description": "Send a test notification","requiresAuth": true,"requiredRole": "any","routeFile": "notifications.js"},
+    {"method": "POST","path": "/api/notifications/register-push-token","description": "Register device push token for notifications","requiresAuth": true,"requiredRole": "any","routeFile": "notifications.js"},
+    {"method": "GET","path": "/api/notifications/:id","description": "Get a specific notification","requiresAuth": true,"requiredRole": "any","routeFile": "notifications.js"},
+    {"method": "GET","path": "/api/analytics/access/:userId","description": "Get access analytics for a user","requiresAuth": true,"requiredRole": "user (own) or admin (all)","routeFile": "analytics.js"},
+    {"method": "GET","path": "/api/analytics/access/me","description": "Get current user's access analytics","requiresAuth": true,"requiredRole": "any","routeFile": "analytics.js"},
+    {"method": "GET","path": "/api/analytics/social-media","description": "Get social media referral analytics","requiresAuth": true,"requiredRole": "admin","routeFile": "analytics.js"},
+    {"method": "GET","path": "/api/analytics/security-dashboard","description": "Get security dashboard with threat detection","requiresAuth": true,"requiredRole": "admin","routeFile": "analytics.js"},
+    {"method": "GET","path": "/api/analytics/devices","description": "Get user's devices","requiresAuth": true,"requiredRole": "any","routeFile": "analytics.js"},
+    {"method": "PUT","path": "/api/analytics/devices/:deviceId/trust","description": "Mark a device as trusted","requiresAuth": true,"requiredRole": "any","routeFile": "analytics.js"},
+    {"method": "DELETE","path": "/api/analytics/devices/:deviceId","description": "Remove a device from user's device list","requiresAuth": true,"requiredRole": "any","routeFile": "analytics.js"},
+    {"method": "GET","path": "/api/analytics/security/recommendations","description": "Get security recommendations","requiresAuth": true,"requiredRole": "admin","routeFile": "analytics.js"},
+    {"method": "GET","path": "/api/analytics/security/posture","description": "Get overall security posture","requiresAuth": true,"requiredRole": "admin","routeFile": "analytics.js"},
+    {"method": "GET","path": "/api/analytics/security/implementation-guide","description": "Get security implementation guide","requiresAuth": true,"requiredRole": "admin","routeFile": "analytics.js"},
+    {"method": "GET","path": "/api/analytics/access-logs","description": "Get paginated access logs","requiresAuth": true,"requiredRole": "admin","routeFile": "analytics.js"},
+    {"method": "GET","path": "/api/analytics/referral-sources","description": "Get referral source breakdown","requiresAuth": true,"requiredRole": "admin","routeFile": "analytics.js"},
+    {"method": "POST","path": "/api/analytics/flag-access/:logId","description": "Manually flag an access log entry","requiresAuth": true,"requiredRole": "admin","routeFile": "analytics.js"},
+    {"method": "GET","path": "/api/reports/appointments","description": "Get appointments report","requiresAuth": true,"requiredRole": "full_access or admin_billing","routeFile": "reports.js"},
+    {"method": "GET","path": "/api/reports/revenue","description": "Get revenue report","requiresAuth": true,"requiredRole": "full_access or admin_billing","routeFile": "reports.js"},
+    {"method": "GET","path": "/api/reports/practitioners","description": "Get practitioners performance report","requiresAuth": true,"requiredRole": "full_access","routeFile": "reports.js"},
+    {"method": "GET","path": "/api/reports/patients","description": "Get patients report","requiresAuth": true,"requiredRole": "full_access or admin_billing","routeFile": "reports.js"},
+    {"method": "GET","path": "/api/clinical-notes","description": "Get all clinical notes (with pagination and filters)","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "clinical-notes.js"},
+    {"method": "POST","path": "/api/clinical-notes","description": "Create a new clinical note","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "clinical-notes.js"},
+    {"method": "PUT","path": "/api/clinical-notes/:id","description": "Update a clinical note","requiresAuth": true,"requiredRole": "practitioner_limited (own notes) or admin","routeFile": "clinical-notes.js"},
+    {"method": "POST","path": "/api/clinical-notes/:id/sign","description": "Sign a clinical note","requiresAuth": true,"requiredRole": "practitioner_limited (own notes)","routeFile": "clinical-notes.js"},
+    {"method": "POST","path": "/api/clinical-notes/:id/amend","description": "Amend a signed clinical note","requiresAuth": true,"requiredRole": "practitioner_limited (own notes) or admin","routeFile": "clinical-notes.js"},
+    {"method": "POST","path": "/api/clinical-notes/:id/addendum","description": "Add an addendum to a clinical note","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "clinical-notes.js"},
+    {"method": "GET","path": "/api/clinical-notes/patient/:patientId","description": "Get clinical notes for a patient","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "clinical-notes.js"},
+    {"method": "GET","path": "/api/clinical-notes/practitioner/my-notes","description": "Get practitioner's notes","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "clinical-notes.js"},
+    {"method": "GET","path": "/api/clinical-notes/unsigned","description": "Get unsigned notes for practitioner","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "clinical-notes.js"},
+    {"method": "GET","path": "/api/clinical-notes/follow-up-required","description": "Get notes requiring follow-up","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "clinical-notes.js"},
+    {"method": "GET","path": "/api/clinical-notes/diagnosis/:code","description": "Search notes by diagnosis code","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "clinical-notes.js"},
+    {"method": "GET","path": "/api/clinical-notes/:id","description": "Get a specific clinical note","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "clinical-notes.js"},
+    {"method": "DELETE","path": "/api/clinical-notes/:id","description": "Delete a clinical note (soft delete)","requiresAuth": true,"requiredRole": "practitioner_limited (own notes) or admin","routeFile": "clinical-notes.js"},
+    {"method": "POST","path": "/api/note-templates","description": "Create a new note template","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "note-templates.js"},
+    {"method": "PUT","path": "/api/note-templates/:id","description": "Update a note template","requiresAuth": true,"requiredRole": "practitioner_limited (creator) or admin","routeFile": "note-templates.js"},
+    {"method": "POST","path": "/api/note-templates/:id/clone","description": "Clone a template","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "note-templates.js"},
+    {"method": "GET","path": "/api/note-templates/public","description": "Get public templates","requiresAuth": true,"requiredRole": "any","routeFile": "note-templates.js"},
+    {"method": "GET","path": "/api/note-templates/my-templates","description": "Get user's templates","requiresAuth": true,"requiredRole": "any","routeFile": "note-templates.js"},
+    {"method": "GET","path": "/api/note-templates/specialty/:specialty","description": "Get templates by specialty","requiresAuth": true,"requiredRole": "any","routeFile": "note-templates.js"},
+    {"method": "GET","path": "/api/note-templates/most-used","description": "Get most used templates","requiresAuth": true,"requiredRole": "any","routeFile": "note-templates.js"},
+    {"method": "GET","path": "/api/note-templates/:id","description": "Get a specific template","requiresAuth": true,"requiredRole": "any","routeFile": "note-templates.js"},
+    {"method": "DELETE","path": "/api/note-templates/:id","description": "Delete a template","requiresAuth": true,"requiredRole": "practitioner_limited (creator) or admin","routeFile": "note-templates.js"},
+    {"method": "GET","path": "/api/insurance","description": "Get all insurance records (with pagination)","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "insurance.js"},
+    {"method": "POST","path": "/api/insurance","description": "Add insurance for a patient","requiresAuth": true,"requiredRole": "practitioner_front_desk","routeFile": "insurance.js"},
+    {"method": "PUT","path": "/api/insurance/:id","description": "Update insurance information","requiresAuth": true,"requiredRole": "practitioner_front_desk","routeFile": "insurance.js"},
+    {"method": "POST","path": "/api/insurance/:id/verify","description": "Verify insurance eligibility","requiresAuth": true,"requiredRole": "practitioner_front_desk","routeFile": "insurance.js"},
+    {"method": "POST","path": "/api/insurance/batch-verify","description": "Batch verify insurances needing verification","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "GET","path": "/api/insurance/patient/:patientId","description": "Get all insurances for a patient","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "insurance.js"},
+    {"method": "GET","path": "/api/insurance/patient/:patientId/summary","description": "Get patient insurance summary with claims","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "insurance.js"},
+    {"method": "GET","path": "/api/insurance/expiring-soon","description": "Get insurances expiring soon","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "GET","path": "/api/insurance/needs-verification","description": "Get insurances needing verification","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "POST","path": "/api/insurance/claims","description": "Create insurance claim","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "POST","path": "/api/insurance/claims/:id/submit","description": "Submit claim electronically","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "GET","path": "/api/insurance/claims/:id/status","description": "Check claim status with clearinghouse","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "POST","path": "/api/insurance/claims/batch-check","description": "Batch check status for pending claims","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "POST","path": "/api/insurance/claims/:id/payment","description": "Process claim payment","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "POST","path": "/api/insurance/claims/:id/appeal","description": "Appeal denied claim","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "GET","path": "/api/insurance/claims/pending","description": "Get all pending claims","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "GET","path": "/api/insurance/claims/overdue","description": "Get overdue claims","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "GET","path": "/api/insurance/claims/denied","description": "Get denied claims","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "GET","path": "/api/insurance/claims/patient/:patientId","description": "Get patient's claim history","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "insurance.js"},
+    {"method": "GET","path": "/api/insurance/analytics","description": "Get insurance analytics","requiresAuth": true,"requiredRole": "admin_billing","routeFile": "insurance.js"},
+    {"method": "GET","path": "/api/insurance/:id","description": "Get specific insurance details","requiresAuth": true,"requiredRole": "practitioner_limited","routeFile": "insurance.js"},
+    {"method": "GET","path": "/api/messaging","description": "Get user's recent messages and conversations summary","requiresAuth": true,"requiredRole": "any","routeFile": "messaging.js"},
+    {"method": "GET","path": "/api/messaging/conversations","description": "Get user's conversations","requiresAuth": true,"requiredRole": "any","routeFile": "messaging.js"},
+    {"method": "POST","path": "/api/messaging/conversations","description": "Create a new conversation or get existing direct conversation","requiresAuth": true,"requiredRole": "any","routeFile": "messaging.js"},
+    {"method": "GET","path": "/api/messaging/conversations/:id/messages","description": "Get messages in a conversation","requiresAuth": true,"requiredRole": "conversation participants","routeFile": "messaging.js"},
+    {"method": "POST","path": "/api/messaging/conversations/:id/messages","description": "Send a message","requiresAuth": true,"requiredRole": "conversation participants","routeFile": "messaging.js"},
+    {"method": "PATCH","path": "/api/messaging/messages/:id/read","description": "Mark message as read","requiresAuth": true,"requiredRole": "any","routeFile": "messaging.js"},
+    {"method": "PATCH","path": "/api/messaging/conversations/:id/read-all","description": "Mark all messages in conversation as read","requiresAuth": true,"requiredRole": "conversation participants","routeFile": "messaging.js"},
+    {"method": "POST","path": "/api/messaging/messages/:id/reactions","description": "Add reaction to message","requiresAuth": true,"requiredRole": "any","routeFile": "messaging.js"},
+    {"method": "DELETE","path": "/api/messaging/messages/:id","description": "Delete a message (soft delete)","requiresAuth": true,"requiredRole": "message sender","routeFile": "messaging.js"},
+    {"method": "PUT","path": "/api/messaging/messages/:id","description": "Edit a message","requiresAuth": true,"requiredRole": "message sender","routeFile": "messaging.js"},
+    {"method": "POST","path": "/api/messaging/conversations/:id/archive","description": "Archive conversation for user","requiresAuth": true,"requiredRole": "conversation participants","routeFile": "messaging.js"},
+    {"method": "POST","path": "/api/messaging/conversations/:id/pin","description": "Pin conversation for user","requiresAuth": true,"requiredRole": "conversation participants","routeFile": "messaging.js"},
+    {"method": "GET","path": "/api/messaging/unread-count","description": "Get total unread message count","requiresAuth": true,"requiredRole": "any","routeFile": "messaging.js"}
+  ]
+};
+
+        // Group endpoints by route file
+        const groupedEndpoints = {};
+        apiData.endpoints.forEach(endpoint => {
+            if (!groupedEndpoints[endpoint.routeFile]) {
+                groupedEndpoints[endpoint.routeFile] = [];
+            }
+            groupedEndpoints[endpoint.routeFile].push(endpoint);
+        });
+
+        // Populate module filter
+        const moduleFilter = document.getElementById('moduleFilter');
+        Object.keys(groupedEndpoints).sort().forEach(module => {
+            const option = document.createElement('option');
+            option.value = module;
+            option.textContent = module.replace('.js', '');
+            moduleFilter.appendChild(option);
+        });
+
+        // Render endpoints
+        function renderEndpoints(filter = {}) {
+            const container = document.getElementById('endpointsContainer');
+            container.innerHTML = '';
+
+            let visibleCount = 0;
+
+            Object.keys(groupedEndpoints).sort().forEach(module => {
+                const endpoints = groupedEndpoints[module].filter(ep => {
+                    if (filter.search && !ep.path.toLowerCase().includes(filter.search.toLowerCase()) &&
+                        !ep.description.toLowerCase().includes(filter.search.toLowerCase())) {
+                        return false;
+                    }
+                    if (filter.method && ep.method !== filter.method) return false;
+                    if (filter.auth !== undefined && ep.requiresAuth !== (filter.auth === 'true')) return false;
+                    if (filter.module && ep.routeFile !== filter.module) return false;
+                    return true;
+                });
+
+                if (endpoints.length === 0) return;
+
+                visibleCount += endpoints.length;
+
+                const groupDiv = document.createElement('div');
+                groupDiv.className = 'endpoint-group';
+
+                const headerDiv = document.createElement('div');
+                headerDiv.className = 'group-header';
+                headerDiv.innerHTML = `
+                    <span>${module.replace('.js', '').toUpperCase()}</span>
+                    <span class="count">${endpoints.length}</span>
+                `;
+                headerDiv.onclick = () => {
+                    contentDiv.classList.toggle('active');
+                };
+
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'group-content';
+
+                endpoints.forEach(endpoint => {
+                    const endpointDiv = document.createElement('div');
+                    endpointDiv.className = 'endpoint';
+
+                    let path = endpoint.path;
+                    let desc = endpoint.description;
+
+                    if (filter.search) {
+                        const regex = new RegExp(`(${filter.search})`, 'gi');
+                        path = path.replace(regex, '<span class="search-highlight">$1</span>');
+                        desc = desc.replace(regex, '<span class="search-highlight">$1</span>');
+                    }
+
+                    endpointDiv.innerHTML = `
+                        <span class="method ${endpoint.method}">${endpoint.method}</span>
+                        <span class="path">${path}</span>
+                        <span class="description">${desc}</span>
+                        <span class="auth-badge ${endpoint.requiresAuth ? 'auth-required' : 'auth-public'}">
+                            ${endpoint.requiresAuth ? '🔒 Auth' : '🌐 Public'}
+                        </span>
+                        ${endpoint.requiredRole !== 'none' && endpoint.requiredRole !== 'any' ?
+                            `<span class="role-badge">${endpoint.requiredRole}</span>` : ''}
+                    `;
+                    contentDiv.appendChild(endpointDiv);
+                });
+
+                groupDiv.appendChild(headerDiv);
+                groupDiv.appendChild(contentDiv);
+                container.appendChild(groupDiv);
+            });
+
+            document.getElementById('totalCount').textContent = visibleCount;
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            applyFilters();
+        });
+
+        document.getElementById('methodFilter').addEventListener('change', applyFilters);
+        document.getElementById('authFilter').addEventListener('change', applyFilters);
+        document.getElementById('moduleFilter').addEventListener('change', applyFilters);
+
+        function applyFilters() {
+            const filter = {
+                search: document.getElementById('searchInput').value,
+                method: document.getElementById('methodFilter').value,
+                auth: document.getElementById('authFilter').value,
+                module: document.getElementById('moduleFilter').value
+            };
+            renderEndpoints(filter);
+        }
+
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('methodFilter').value = '';
+            document.getElementById('authFilter').value = '';
+            document.getElementById('moduleFilter').value = '';
+            renderEndpoints();
+        }
+
+        // Initial render
+        renderEndpoints();
+    </script>
+</body>
+</html>

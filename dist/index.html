@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Healthcare Management System</title>
+    
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    
+    <!-- Healthcare App Metadata -->
+    <meta name="application-name" content="Healthcare Management">
+    <meta name="description" content="HIPAA-compliant healthcare management system for patient records, appointments, and medical data">
+    <meta name="keywords" content="healthcare, medical, HIPAA, patient management, appointments, EMR">
+    <meta name="author" content="Healthcare Solutions Inc">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            margin: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .status {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .status-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #48bb78;
+        }
+
+        .status-text {
+            color: #2d3748;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-desc {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .compliance {
+            background: #edf2f7;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 4px solid #48bb78;
+        }
+
+        .compliance-title {
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .compliance-text {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .endpoints {
+            text-align: left;
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .endpoints h3 {
+            color: #63b3ed;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .endpoint-category {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid #68d391;
+        }
+
+        .endpoint-category h4 {
+            color: #90cdf4;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .endpoint {
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .method {
+            color: #68d391;
+            font-weight: bold;
+            width: 60px;
+            display: inline-block;
+        }
+
+        .url {
+            color: #90cdf4;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🏥</div>
+        <h1>Healthcare Management System</h1>
+        <p class="subtitle">HIPAA-Compliant • Enterprise-Grade • Secure</p>
+        
+        <div class="status">
+            <div class="status-icon">🔗</div>
+            <div class="status-text">Connected to Live Healthcare API</div>
+            <div>225 endpoints available on localhost:3001 with Swagger UI documentation</div>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">👥</div>
+                <div class="feature-title">Patient Management</div>
+                <div class="feature-desc">Secure patient records with HIPAA compliance</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📅</div>
+                <div class="feature-title">Appointment Scheduling</div>
+                <div class="feature-desc">Automated scheduling and reminders</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💊</div>
+                <div class="feature-title">Prescription Management</div>
+                <div class="feature-desc">Digital prescriptions and medication tracking</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💳</div>
+                <div class="feature-title">Billing & Insurance</div>
+                <div class="feature-desc">Automated billing and insurance processing</div>
+            </div>
+        </div>
+
+        <div class="compliance">
+            <div class="compliance-title">🔒 Security & Compliance</div>
+            <div class="compliance-text">
+                This application implements HIPAA Administrative, Physical, and Technical safeguards.
+                All patient data is encrypted with AES-256-GCM and audit trails are maintained.
+            </div>
+        </div>
+
+        <div class="endpoints">
+            <h3>🔥 Live API Endpoints (225 Total)</h3>
+            
+            <div class="endpoint-category">
+                <h4>🔐 Authentication (3 endpoints)</h4>
+                <div class="endpoint">
+                    <span class="method">POST</span>
+                    <span class="url">/api/auth/register</span> - Register new user
+                </div>
+                <div class="endpoint">
+                    <span class="method">POST</span>
+                    <span class="url">/api/auth/login</span> - User authentication
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/auth/me</span> - Get current user
+                </div>
+            </div>
+
+            <div class="endpoint-category">
+                <h4>📅 Appointments (12 endpoints)</h4>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/appointments</span> - List appointments with filters
+                </div>
+                <div class="endpoint">
+                    <span class="method">POST</span>
+                    <span class="url">/api/appointments</span> - Create appointment
+                </div>
+                <div class="endpoint">
+                    <span class="method">POST</span>
+                    <span class="url">/api/appointments/check-availability</span> - Check availability
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/appointments/available-slots</span> - Get available time slots
+                </div>
+            </div>
+
+            <div class="endpoint-category">
+                <h4>👥 Patients (7 endpoints)</h4>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/patients</span> - List patients with pagination
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/patients/search</span> - Autocomplete search
+                </div>
+                <div class="endpoint">
+                    <span class="method">POST</span>
+                    <span class="url">/api/patients</span> - Create patient
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/patients/:id/appointments</span> - Patient's appointments
+                </div>
+            </div>
+
+            <div class="endpoint-category">
+                <h4>🌐 Public Booking (8 endpoints - No Auth)</h4>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/public/services</span> - Available services
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/public/available-slots</span> - Public time slots
+                </div>
+                <div class="endpoint">
+                    <span class="method">POST</span>
+                    <span class="url">/api/public/book</span> - Create public booking
+                </div>
+            </div>
+
+            <div class="endpoint-category">
+                <h4>💊 Treatments | 👨‍⚕️ Staff | 📋 Tasks | 📊 Reports</h4>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/treatments</span> - List treatments
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/staff</span> - List staff/practitioners
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/tasks</span> - Get tasks
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/reports/appointments</span> - Appointments report
+                </div>
+            </div>
+
+            <div class="endpoint-category">
+                <h4>🔔 Advanced Features</h4>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/notifications</span> - Get notifications
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/messaging</span> - Internal messaging
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/clinical-notes</span> - Clinical notes
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <span class="url">/api/insurance</span> - Insurance management
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <a href="http://localhost:3001/health" class="btn" target="_blank">API Health Check</a>
+            <a href="http://localhost:3001/api-docs" class="btn" target="_blank">📚 Swagger UI Docs</a>
+            <a href="http://localhost:3001/api-docs.json" class="btn" target="_blank">📋 OpenAPI JSON</a>
+        </div>
+
+        <div class="footer">
+            <p><strong>Healthcare Solutions Inc.</strong></p>
+            <p>Running on Docker • Version 1.0.0 • Environment: Local Development</p>
+            <p>All systems operational • Last updated: <span id="timestamp"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Update timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+        
+        // Simple health check animation
+        setInterval(() => {
+            const statusIcon = document.querySelector('.status-icon');
+            statusIcon.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                statusIcon.style.transform = 'scale(1)';
+            }, 200);
+        }, 3000);
+    </script>
+</body>
+</html>

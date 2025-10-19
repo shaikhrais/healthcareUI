@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./src",
+    "paths": {
+      "@modules/*": ["modules/*"],
+      "@shared/*": ["shared/*"],
+      "@auth": ["modules/authentication"],
+      "@patients": ["modules/patientManagement"],
+      "@appointments": ["modules/appointments"],
+      "@clinical": ["modules/clinical"],
+      "@billing": ["modules/billing"],
+      "@communication": ["modules/communication"],
+      "@analytics": ["modules/analytics"],
+      "@admin": ["modules/administration"]
+    }
+  },
+  "extends": "expo/tsconfig.base",
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ]
+}

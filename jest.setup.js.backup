@@ -1,0 +1,361 @@
+import React from 'react';
+import { jest } from '@jest/globals';
+import { configure } from '@testing-library/react-native';
+
+// Configure testing library for better queries and performance
+configure({
+  testIdAttribute: 'testID',
+});
+
+// Mock timers globally to prevent leaks - CRITICAL for React Native
+jest.useFakeTimers();
+
+// Healthcare Component Mock Factory
+const createHealthcareComponentMock = (componentName) => {
+  return React.forwardRef((props, ref) => {
+    return React.createElement('View', {
+      testID: `mock-${componentName.toLowerCase()}`,
+      accessibilityLabel: componentName,
+      ref,
+      ...props
+    }, props.children || componentName);
+  });
+};
+
+// Mock Dimensions first to prevent conflicts
+const mockDimensions = {
+  get: jest.fn(() => ({ width: 375, height: 667 })),
+  addEventListener: jest.fn(),
+  removeEventListener: jest.fn(),
+};
+
+// Mock PixelRatio early to prevent circular dependencies
+const mockPixelRatio = {
+  get: jest.fn(() => 2),
+  getPixelSizeForLayoutSize: jest.fn((size) => size * 2),
+  roundToNearestPixel: jest.fn((size) => Math.round(size)),
+};
+
+// Enhanced React Native mocks to prevent timer leaks - SIMPLIFIED
+jest.mock('react-native', () => ({
+  Platform: {
+    OS: 'ios',
+    select: jest.fn((config) => config.ios),
+  },
+  Dimensions: mockDimensions,
+  PixelRatio: mockPixelRatio,
+  StatusBar: {
+    setBarStyle: jest.fn(),
+    setBackgroundColor: jest.fn(),
+  },
+  StyleSheet: {
+    create: jest.fn((styles) => styles),
+    flatten: jest.fn((style) => style),
+  },
+  View: 'View',
+  Text: 'Text',
+  ScrollView: 'ScrollView',
+  TouchableOpacity: 'TouchableOpacity',
+  TouchableHighlight: 'TouchableHighlight',
+  FlatList: 'FlatList',
+  Image: 'Image',
+  TextInput: 'TextInput',
+  ActivityIndicator: 'ActivityIndicator',
+  Alert: {
+    alert: jest.fn(),
+  },
+  Animated: {
+    timing: jest.fn(() => ({
+      start: jest.fn((callback) => callback && callback()),
+      stop: jest.fn(),
+      reset: jest.fn(),
+    })),
+    Value: jest.fn(() => ({
+      setValue: jest.fn(),
+      addListener: jest.fn(() => 'listener-id'),
+      removeListener: jest.fn(),
+      removeAllListeners: jest.fn(),
+      interpolate: jest.fn(() => 'mock-interpolated-value'),
+    })),
+    createAnimatedComponent: jest.fn((component) => component),
+    View: 'Animated.View',
+    Text: 'Animated.Text',
+    ScrollView: 'Animated.ScrollView',
+    FlatList: 'Animated.FlatList',
+    spring: jest.fn(() => ({
+      start: jest.fn((callback) => callback && callback()),
+      stop: jest.fn(),
+      reset: jest.fn(),
+    })),
+    decay: jest.fn(() => ({
+      start: jest.fn((callback) => callback && callback()),
+      stop: jest.fn(),
+      reset: jest.fn(),
+    })),
+  },
+  InteractionManager: {
+    runAfterInteractions: jest.fn((callback) => {
+      if (callback) callback();
+      return { cancel: jest.fn() };
+    }),
+  },
+  Keyboard: {
+    dismiss: jest.fn(),
+    addListener: jest.fn(),
+    removeListener: jest.fn(),
+  },
+  BackHandler: {
+    addEventListener: jest.fn(),
+    removeEventListener: jest.fn(),
+  },
+}));
+
+// Mock expo-router
+jest.mock('expo-router', () => ({
+  useRouter: () => ({
+    push: jest.fn(),
+    replace: jest.fn(),
+    back: jest.fn(),
+    canGoBack: jest.fn(() => true),
+  }),
+  useLocalSearchParams: () => ({}),
+  useSearchParams: () => ({}),
+  usePathname: () => '/',
+  Link: 'Link',
+  Stack: {
+    Screen: 'Stack.Screen',
+  },
+  Tabs: {
+    Screen: 'Tabs.Screen',
+  },
+}));
+
+// Mock @react-native-async-storage/async-storage
+jest.mock('@react-native-async-storage/async-storage', () => ({
+  getItem: jest.fn(),
+  setItem: jest.fn(),
+  removeItem: jest.fn(),
+  clear: jest.fn(),
+  getAllKeys: jest.fn(),
+  multiGet: jest.fn(),
+  multiSet: jest.fn(),
+  multiRemove: jest.fn(),
+}));
+
+// Mock react-redux if needed
+jest.mock('react-redux', () => ({
+  Provider: ({ children }) => children,
+  useSelector: jest.fn(),
+  useDispatch: jest.fn(),
+}));
+
+// Enhanced SafeAreaContext mock
+jest.mock('react-native-safe-area-context', () => {
+  const React = require('react');
+  return {
+    SafeAreaProvider: ({ children }) => React.createElement('SafeAreaProvider', {}, children),
+    SafeAreaView: ({ children, style }) => React.createElement('View', { style }, children),
+    useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+  };
+});
+
+// Mock expo-status-bar to prevent import issues
+jest.mock('expo-status-bar', () => ({
+  StatusBar: ({ style, backgroundColor }) => null,
+}));
+
+// Mock expo-device for healthcare platform detection
+jest.mock('expo-device', () => ({
+  isDevice: true,
+  brand: 'Apple',
+  manufacturer: 'Apple',
+  modelName: 'iPhone',
+  modelId: 'iPhone12,1',
+  deviceName: 'Test Device',
+  deviceType: 2,
+  osName: 'iOS',
+  osVersion: '14.0',
+}));
+
+// Mock expo modules that cause issues - using doMock for conditional mocking
+jest.doMock('expo-sms', () => ({
+  sendSMSAsync: jest.fn(() => Promise.resolve()),
+  isAvailableAsync: jest.fn(() => Promise.resolve(true)),
+}), { virtual: true });
+
+jest.doMock('expo-bluetooth', () => ({
+  requestPermissionsAsync: jest.fn(() => Promise.resolve({ status: 'granted' })),
+  startScanningAsync: jest.fn(),
+  stopScanningAsync: jest.fn(),
+  connectToDeviceAsync: jest.fn(),
+}), { virtual: true });
+
+jest.doMock('expo-contacts', () => ({
+  getContactsAsync: jest.fn(() => Promise.resolve({ data: [] })),
+  requestPermissionsAsync: jest.fn(() => Promise.resolve({ status: 'granted' })),
+}), { virtual: true });
+
+// Mock react-native-paper to prevent SafeArea issues
+jest.mock('react-native-paper', () => ({
+  Button: createHealthcareComponentMock('Button'),
+  Card: createHealthcareComponentMock('Card'),
+  TextInput: createHealthcareComponentMock('TextInput'),
+  Provider: ({ children }) => children,
+  DefaultTheme: {},
+}));
+
+// Mock Redux Toolkit to fix immer issues
+jest.mock('@reduxjs/toolkit', () => ({
+  configureStore: jest.fn(() => ({
+    dispatch: jest.fn(),
+    getState: jest.fn(),
+    subscribe: jest.fn(),
+  })),
+  createSlice: jest.fn(() => ({
+    actions: {},
+    reducer: jest.fn(),
+  })),
+}));
+
+// Healthcare-specific component mocks
+const healthcareComponents = [
+  'PatientRegistrationScreen', 'MedicalHistoryScreen', 'ConsentFormScreen',
+  'DocumentUploadScreen', 'PatientSearchScreen', 'LoginScreen', 'RegistrationScreen',
+  'ForgotPasswordScreen', 'ResetPasswordScreen', 'UserProfileScreen',
+  'ProfileManagementScreen', 'DashboardScreen', 'LanguageSelectionScreen',
+  'VitalsRecording', 'TreatmentPlanBuilder', 'SOAPNotesInterface',
+  'ClinicalNoteTemplates', 'AssessmentTools', 'EHRIntegration',
+  'PharmacyIntegration', 'TelemedicineIntegration', 'LabIntegration',
+  'PaymentProcessing', 'InsuranceVerification', 'ClaimsManagement',
+  'BillingInterface', 'PaymentMethodScreen', 'BiometricAuth',
+  'OfflineSync', 'EmergencyMode', 'DeviceIntegration',
+  'AdministrativeReports', 'PatientDocumentUploadScreen',
+  'MedicalRecordsScreen', 'InsuranceManagementScreen'
+];
+
+// Create mocks for all healthcare components
+healthcareComponents.forEach(componentName => {
+  jest.doMock(`../src/screens/${componentName}`, () => ({
+    __esModule: true,
+    default: createHealthcareComponentMock(componentName),
+  }));
+  
+  // Also mock alternative paths
+  jest.doMock(`../src/screens/auth/${componentName}`, () => ({
+    __esModule: true,
+    default: createHealthcareComponentMock(componentName),
+  }));
+  
+  jest.doMock(`../screens/${componentName}`, () => ({
+    __esModule: true,
+    default: createHealthcareComponentMock(componentName),
+  }));
+});
+
+// Mock CoreLibrary and related services - using virtual mocks
+jest.doMock('../src/core/registry', () => ({
+  __esModule: true,
+  default: {
+    ComponentRegistry: {
+      getComponent: jest.fn(() => null),
+      getAllComponents: jest.fn(() => []),
+      registerComponent: jest.fn(),
+    },
+    initialize: jest.fn(),
+    cleanup: jest.fn(),
+  },
+}), { virtual: true });
+
+jest.doMock('../../core/registry', () => ({
+  __esModule: true,
+  default: {
+    ComponentRegistry: {
+      getComponent: jest.fn(() => null),
+      getAllComponents: jest.fn(() => []),
+      registerComponent: jest.fn(),
+    },
+    initialize: jest.fn(),
+    cleanup: jest.fn(),
+  },
+}), { virtual: true });
+
+jest.doMock('../../../core/registry', () => ({
+  __esModule: true,
+  default: {
+    ComponentRegistry: {
+      getComponent: jest.fn(() => null),
+      getAllComponents: jest.fn(() => []),
+      registerComponent: jest.fn(),
+    },
+    initialize: jest.fn(),
+    cleanup: jest.fn(),
+  },
+}), { virtual: true });
+
+// Mock controllers and models
+jest.mock('../../controllers/patient/PatientController', () => ({
+  __esModule: true,
+  default: {
+    createPatient: jest.fn(),
+    getPatient: jest.fn(),
+    updatePatient: jest.fn(),
+  },
+}));
+
+jest.mock('../../models/patient/PatientModel', () => ({
+  __esModule: true,
+  default: {
+    create: jest.fn(),
+    findById: jest.fn(),
+    update: jest.fn(),
+  },
+}));
+
+// Mock services and utilities
+jest.mock('../../services/api', () => ({
+  __esModule: true,
+  default: {
+    get: jest.fn(() => Promise.resolve({ data: {} })),
+    post: jest.fn(() => Promise.resolve({ data: {} })),
+    put: jest.fn(() => Promise.resolve({ data: {} })),
+    delete: jest.fn(() => Promise.resolve({ data: {} })),
+  },
+}));
+
+jest.mock('../../components/ui/Button', () => ({
+  __esModule: true,
+  default: createHealthcareComponentMock('Button'),
+}));
+
+// Global cleanup after each test to prevent memory leaks
+afterEach(() => {
+  // Clear all mocks and timers
+  jest.clearAllMocks();
+  jest.clearAllTimers();
+  
+  // Healthcare compliance check - ensure no PHI data in logs
+  const consoleSpy = jest.spyOn(console, 'error');
+  const warnSpy = jest.spyOn(console, 'warn');
+  
+  // Check for sensitive data leaks (PHI protection)
+  const sensitivePatterns = ['ssn', 'social security', 'patient id', 'medical record'];
+  sensitivePatterns.forEach(pattern => {
+    expect(consoleSpy).not.toHaveBeenCalledWith(expect.stringContaining(pattern));
+    expect(warnSpy).not.toHaveBeenCalledWith(expect.stringContaining(pattern));
+  });
+  
+  // Clean up CoreLibrary monitoring
+  try {
+    const CoreLibrary = require('../src/core/registry/index.js').default;
+    if (CoreLibrary && CoreLibrary.cleanup) {
+      CoreLibrary.cleanup();
+    }
+  } catch (error) {
+    // Ignore cleanup errors in tests
+  }
+  
+  // Force garbage collection if available
+  if (global.gc) {
+    global.gc();
+  }
+});

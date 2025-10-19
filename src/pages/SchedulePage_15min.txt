@@ -1,0 +1,152 @@
+  const scrollViewRef = React.useRef(null);
+
+  // Auto-scroll to current time on mount
+  React.useEffect(() => {
+    if (scrollViewRef.current) {
+      // Calculate scroll position: each slot is 20px, current time slot index
+      const currentSlotIndex = timeSlots.findIndex(slot => slot.hour === currentHour && slot.minute === currentMinute);
+      if (currentSlotIndex >= 0) {
+        // Scroll to center the current time (subtract half viewport height ~300px)
+        const scrollY = Math.max(0, currentSlotIndex * 20 - 300);
+        setTimeout(() => {
+          scrollViewRef.current?.scrollTo({ y: scrollY, animated: true });
+        }, 100);
+      }
+    }
+  }, []);
+
+  const renderScheduleGrid = () => {
+    const weekDays = getWeekDays();
+    const visibleDays = viewMode === 'day' ? weekDays.filter((_, idx) => formatDate(weekDays[idx]).isToday) : weekDays;
+    const todayIndex = weekDays.findIndex((_, idx) => formatDate(weekDays[idx]).isToday);
+
+    return (
+      <View style={styles.scheduleContainer}>
+        <View style={styles.weekHeader}>
+          <Text style={styles.dateRange}>{viewMode === 'day' ? 'Today - October 7th, 2025' : 'October 5th - 11th 2025'}</Text>
+          <View style={styles.headerRight}>
+            <TouchableOpacity style={styles.iconButton}><Text style={styles.iconButtonText}>Reminders</Text></TouchableOpacity>
+            <TouchableOpacity style={styles.iconButton}><Text style={styles.iconButtonText}>Wait List</Text></TouchableOpacity>
+            <TouchableOpacity style={styles.iconButton}><Text style={styles.iconButtonText}>☰</Text></TouchableOpacity>
+          </View>
+        </View>
+
+        <View style={styles.dayHeaders}>
+          <View style={styles.timeColumn}><Text style={styles.staffLabel}>M.S.</Text></View>
+          {visibleDays.map((day, visibleIndex) => {
+            const actualIndex = viewMode === 'day' ? todayIndex : weekDays.findIndex(d => d.getTime() === day.getTime());
+            const formatted = formatDate(day);
+            const count = getAppointmentCount(actualIndex);
+            const dayStyle = formatted.isToday ? styles.todayColumn : formatted.isPast ? styles.pastColumn : styles.dayColumn;
+            const textColor = formatted.isToday ? colors.today : formatted.isPast ? '#999' : colors.primary;
+
+            return (
+              <View key={actualIndex} style={dayStyle}>
+                <View style={styles.dayTop}>
+                  <Text style={[styles.dayLabel, { color: textColor }]}>
+                    {formatted.isToday ? 'Today' : formatted.dayName}
+                  </Text>
+                  <Text style={[styles.dayDateText, { color: formatted.isPast ? '#999' : '#666' }]}>
+                    {formatted.monthDay}, 2025
+                  </Text>
+                </View>
+                <View style={styles.dayBottom}>
+                  <View style={styles.staffNameRow}>
+                    <Text style={[styles.staffNameInline, { color: formatted.isPast ? '#999' : colors.primary }]}>
+                      {defaultStaff.firstName} {defaultStaff.lastName}
+                    </Text>
+                    <View style={styles.countCircle}><Text style={styles.countText}>{count}</Text></View>
+                  </View>
+                </View>
+              </View>
+            );
+          })}
+        </View>
+
+        <View style={styles.dividerRow}>
+          <View style={styles.dividerTimeColumn} />
+          {visibleDays.map((_, idx) => (
+            <View key={idx} style={styles.dividerCell} />
+          ))}
+        </View>
+
+        <ScrollView ref={scrollViewRef} style={styles.gridScroll}>
+          {timeSlots.map((slot, timeIndex) => {
+            const isCurrentTime = slot.hour === currentHour && slot.minute === currentMinute;
+            const showTimeLabel = slot.isHourStart; // Only show label for hour starts
+
+            return (
+              <View key={timeIndex} style={[styles.timeRow, slot.isHourStart && styles.timeRowBold]}>
+                <View style={styles.timeLabel}>
+                  {showTimeLabel && <Text style={styles.timeLabelText}>{slot.time}</Text>}
+                </View>
+                {visibleDays.map((day, visibleIndex) => {
+                  const actualDayIndex = viewMode === 'day' ? todayIndex : weekDays.findIndex(d => d.getTime() === day.getTime());
+                  const formatted = formatDate(day);
+                  const cellAppointments = appointments.filter(apt => apt.dayIndex === actualDayIndex && apt.timeIndex === timeIndex);
+
+                  return (
+                    <TouchableOpacity
+                      key={actualDayIndex}
+                      style={[
+                        styles.timeCell,
+                        formatted.isToday && styles.todayCell,
+                        formatted.isPast && styles.pastCell,
+                        draggedAppointment && styles.dropZone
+                      ]}
+                      onPress={() => handleSlotClick(actualDayIndex, timeIndex, slot)}
+                      onLongPress={() => handleDropOnCell(actualDayIndex, timeIndex)}
+                    >
+                      {isCurrentTime && formatted.isToday && (
+                        <View style={styles.currentTimeIndicator}>
+                          <View style={styles.currentTimeDot} />
+                          <View style={styles.currentTimeLine} />
+                        </View>
+                      )}
+                      {cellAppointments.map((apt, idx) => (
+                        <View key={idx} style={[styles.appointment, { backgroundColor: apt.color, height: apt.duration * 19, opacity: apt.status === 'cancelled' || apt.status === 'cancelled_charged' ? 0.5 : draggedAppointment?.id === apt.id ? 0.3 : 1 }]}>
+                          <TouchableOpacity style={styles.appointmentTouchable} onPress={() => handleAppointmentClick(apt)} onLongPress={() => setDraggedAppointment(apt)} delayLongPress={200}>
+                            <Text style={styles.appointmentPatient}>{apt.patient}</Text>
+                            <Text style={styles.appointmentType}>{apt.type}</Text>
+                            {apt.status === 'arrived' && <Text style={styles.appointmentStatus}>✓ Arrived</Text>}
+                            {apt.status === 'cancelled' && <Text style={styles.appointmentStatus}>✕ Cancelled</Text>}
+                            {apt.status === 'cancelled_charged' && <Text style={styles.appointmentStatus}>$ Cancelled</Text>}
+                            {draggedAppointment?.id === apt.id && <Text style={styles.draggingText}>Dragging...</Text>}
+                          </TouchableOpacity>
+                        </View>
+                      ))}
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            );
+          })}
+        </ScrollView>
+
+        <View style={styles.bottomControls}>
+          <View style={styles.bottomLeft}>
+            <TouchableOpacity style={styles.navButton}><Text style={styles.navButtonText}>‹</Text></TouchableOpacity>
+            <TouchableOpacity style={styles.controlButton}><Text style={styles.controlButtonText}>Today</Text></TouchableOpacity>
+            <TouchableOpacity style={styles.navButton}><Text style={styles.navButtonText}>›</Text></TouchableOpacity>
+          </View>
+          <View style={styles.bottomRight}>
+            <TouchableOpacity
+              style={[styles.viewButton, viewMode === 'day' && styles.viewButtonActive]}
+              onPress={() => setViewMode('day')}
+            >
+              <Text style={[styles.viewButtonText, viewMode === 'day' && styles.viewButtonActiveText]}>Day</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.viewButton, viewMode === 'week' && styles.viewButtonActive]}
+              onPress={() => setViewMode('week')}
+            >
+              <Text style={[styles.viewButtonText, viewMode === 'week' && styles.viewButtonActiveText]}>Week</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.viewButton}><Text style={styles.viewButtonText}>👤 Staff Today</Text></TouchableOpacity>
+            <TouchableOpacity style={styles.viewButton}><Text style={styles.viewButtonText}>📅 Go To Date</Text></TouchableOpacity>
+            <TouchableOpacity style={styles.iconButton}><Text>⚙</Text></TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    );
+  };

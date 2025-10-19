@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Reference - Jane App Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .nav {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .api-group {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .api-group h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .endpoint-url {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            word-break: break-all;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85em;
+            margin-right: 10px;
+        }
+
+        .method-GET { background: #28a745; color: white; }
+        .method-POST { background: #007bff; color: white; }
+        .method-PUT { background: #ffc107; color: black; }
+        .method-DELETE { background: #dc3545; color: white; }
+
+        .details {
+            margin-top: 15px;
+        }
+
+        .detail-section {
+            margin-bottom: 15px;
+        }
+
+        .detail-section h4 {
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85em;
+        }
+
+        .count-badge {
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔌 API Reference</h1>
+        <p>Complete documentation of all discovered API endpoints</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">← Back to Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#4505291008311296">4505291008311296</a>
+        <a href="#api">Api</a>
+        <a href="#auth">Auth</a>
+        <a href="#locale">Locale</a>
+        <a href="#v2">V2</a>
+        <a href="#v3">V3</a>
+    </div>
+
+    <div class="container">
+        <div id="overview" class="api-group">
+            <h2>📋 Overview</h2>
+            <p><strong>Total Endpoints:</strong> 37</p>
+            <p><strong>Base URL:</strong> <code>https://burloxfordcollege.janeapp.com</code></p>
+            <p>This documentation contains all API endpoints discovered during the crawl of the Jane App platform.</p>
+        </div>
+
+        <div id="4505291008311296" class="api-group">
+            <h2>4505291008311296 <span class="count-badge">1 endpoints</span></h2>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-POST">POST</span>
+                    <code>https://o4505290921410560.ingest.sentry.io/api/4505291008311296/envelope/?sentry_version=7&sentry_key=0a2411dd501e4441a1f4a27ebdb0b309&sentry_client=sentry.javascript.browser%2F9.45.0</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-07, admin_reload, admin_today, home, admin_sensitivity, admin_schedule_2025-10-10, account_sessions, admin_schedule_2025-10-05, admin_schedule_staff_13_2025-10-05_2025-10-11, account, admin_company, account_facebook_login, admin, admin_reports_activity_login_session_id=269, admin_schedule_staff_13, admin_schedule_2025-10-11, admin_tasks, admin_help, account_mfa_verification, account_reminder_prefs, account_identity_login, account_time_zone, account_history</p>
+                <p><strong>Total calls:</strong> 30</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Content-Type": "text/plain;charset=UTF-8",
+  "Referer": "https://burloxfordcollege.janeapp.com/",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\""
+}</pre>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h4>Request Body (Example)</h4>
+                    <pre>{"sent_at":"2025-10-07T02:14:41.230Z","sdk":{"name":"sentry.javascript.browser","version":"9.45.0"}}
+{"type":"session"}
+{"sid":"98dee96723ba4af88ff4821a5bf0f775","init":true,"started":"2025-10-07T02:14:41.230Z","timestamp":"2025-10-07T02:14:41.230Z","status":"ok","errors":0,"did":"77074-14","attrs":{"release":"v7.1.1365","environment":"production","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}}</pre>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="api" class="api-group">
+            <h2>Api <span class="count-badge">26 endpoints</span></h2>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://maps.googleapis.com/maps/api/js?key=AIzaSyBXcUmybQ9V5ddykrNxKUKfeKq3GPo4SCg&libraries=places&callback=initializeMap</code>
+                </div>
+                <p><strong>Used on:</strong> admin_sensitivity, admin_schedule_2025-10-10, account_reminder_prefs, account_time_zone, admin_schedule_2025-10-11, admin_schedule_2025-10-07, admin_schedule_staff_13_2025-10-05_2025-10-11, account, admin_company, admin_tasks, account_facebook_login, account_history, admin_help, admin_today, admin, home, account_mfa_verification, account_identity_login</p>
+                <p><strong>Total calls:</strong> 18</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Referer": "https://burloxfordcollege.janeapp.com/",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\""
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true</code>
+                </div>
+                <p><strong>Used on:</strong> admin_sensitivity, admin_schedule_2025-10-10, account_reminder_prefs, account_time_zone, admin_schedule_2025-10-11, admin_schedule_2025-10-07, admin_schedule_staff_13_2025-10-05_2025-10-11, account, admin_company, admin_tasks, account_facebook_login, account_history, admin_help, admin_today, admin, home, account_mfa_verification, account_identity_login</p>
+                <p><strong>Total calls:</strong> 18</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Referer": "https://burloxfordcollege.janeapp.com/",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\""
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/staff_members/boot_staff_members?browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_sensitivity, admin_schedule_2025-10-10, admin_schedule_2025-10-11, admin_schedule_2025-10-07, admin_schedule_staff_13_2025-10-05_2025-10-11, admin_tasks, admin_today, admin, home, admin_help</p>
+                <p><strong>Total calls:</strong> 10</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "almLJCGpZpkhiJB4DoORb7bgWwRmNQuRkKmDSvHNM_kE0erzlK9-aCj3yJgTWdZNygzdixen2NCkHyYRcFRAXQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=7c4f76f9cb504e0ab798ab165f7e0f2d,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.052998370821764396,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "7c4f76f9cb504e0ab798ab165f7e0f2d-9e92b91324b50dde-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/treatments/boot_treatments?browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_sensitivity, admin_schedule_2025-10-10, admin_schedule_2025-10-11, admin_schedule_2025-10-07, admin_schedule_staff_13_2025-10-05_2025-10-11, admin_tasks, admin_today, admin, home, admin_help</p>
+                <p><strong>Total calls:</strong> 10</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "almLJCGpZpkhiJB4DoORb7bgWwRmNQuRkKmDSvHNM_kE0erzlK9-aCj3yJgTWdZNygzdixen2NCkHyYRcFRAXQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=7c4f76f9cb504e0ab798ab165f7e0f2d,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.052998370821764396,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "7c4f76f9cb504e0ab798ab165f7e0f2d-aa88d81b659f4ba4-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-POST">POST</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/patients/lookup</code>
+                </div>
+                <p><strong>Used on:</strong> admin_sensitivity, admin_schedule_2025-10-10, admin_schedule_2025-10-11, admin_schedule_2025-10-07, admin_schedule_staff_13_2025-10-05_2025-10-11, admin_tasks, admin_today, admin, home, admin_help</p>
+                <p><strong>Total calls:</strong> 10</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Content-Type": "application/json",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "almLJCGpZpkhiJB4DoORb7bgWwRmNQuRkKmDSvHNM_kE0erzlK9-aCj3yJgTWdZNygzdixen2NCkHyYRcFRAXQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=7c4f76f9cb504e0ab798ab165f7e0f2d,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.052998370821764396,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "7c4f76f9cb504e0ab798ab165f7e0f2d-bb1f00a27a554817-0"
+}</pre>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h4>Request Body (Example)</h4>
+                    <pre>{"initial_fetch":true,"browser_tab_id":"wsy0o10rd1pyk7c06uv43e"}</pre>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/staff_members/13?browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_sensitivity, admin_schedule_2025-10-10, admin_schedule_2025-10-11, admin_schedule_2025-10-07, admin_schedule_staff_13_2025-10-05_2025-10-11, admin_tasks, admin_today, admin, home, admin_help</p>
+                <p><strong>Total calls:</strong> 21</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803344079",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "almLJCGpZpkhiJB4DoORb7bgWwRmNQuRkKmDSvHNM_kE0erzlK9-aCj3yJgTWdZNygzdixen2NCkHyYRcFRAXQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=7c4f76f9cb504e0ab798ab165f7e0f2d,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.052998370821764396,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "7c4f76f9cb504e0ab798ab165f7e0f2d-94062aa408d02a6a-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar?start_date=2025-10-06&end_date=2025-10-06&staff_member_ids%5B%5D=13&include_unscheduled=false&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_today, admin, home</p>
+                <p><strong>Total calls:</strong> 3</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803344079",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "almLJCGpZpkhiJB4DoORb7bgWwRmNQuRkKmDSvHNM_kE0erzlK9-aCj3yJgTWdZNygzdixen2NCkHyYRcFRAXQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=663880feb4de4f3a81db2c439dc1ef61,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.20454093754292801,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "663880feb4de4f3a81db2c439dc1ef61-be123ec067a85c86-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/reminders?browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-08, admin_schedule_2025-10-10, admin_schedule_staff_13, admin_schedule_2025-10-11, admin_schedule_2025-10-05, admin_schedule_2025-10-07, admin_schedule_staff_13_2025-10-05_2025-10-11, admin_today, admin, home</p>
+                <p><strong>Total calls:</strong> 10</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803344079",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "almLJCGpZpkhiJB4DoORb7bgWwRmNQuRkKmDSvHNM_kE0erzlK9-aCj3yJgTWdZNygzdixen2NCkHyYRcFRAXQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=663880feb4de4f3a81db2c439dc1ef61,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.20454093754292801,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "663880feb4de4f3a81db2c439dc1ef61-8dd8a415cfe99a13-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/booking_reminders?browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-08, admin_schedule_2025-10-10, admin_schedule_staff_13, admin_schedule_2025-10-11, admin_schedule_2025-10-05, admin_schedule_2025-10-07, admin_schedule_staff_13_2025-10-05_2025-10-11, admin_today, admin, home</p>
+                <p><strong>Total calls:</strong> 10</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803344079",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "almLJCGpZpkhiJB4DoORb7bgWwRmNQuRkKmDSvHNM_kE0erzlK9-aCj3yJgTWdZNygzdixen2NCkHyYRcFRAXQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=663880feb4de4f3a81db2c439dc1ef61,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.20454093754292801,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "663880feb4de4f3a81db2c439dc1ef61-a71f1d11f32acf58-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar/wait_list?start_date=2025-10-06&end_date=2025-10-06&staff_member_ids%5B%5D=13&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_today, admin, home</p>
+                <p><strong>Total calls:</strong> 3</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803344079",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "almLJCGpZpkhiJB4DoORb7bgWwRmNQuRkKmDSvHNM_kE0erzlK9-aCj3yJgTWdZNygzdixen2NCkHyYRcFRAXQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=663880feb4de4f3a81db2c439dc1ef61,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.20454093754292801,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "663880feb4de4f3a81db2c439dc1ef61-8f7a73272e07f42f-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://maps.googleapis.com/maps-api-v3/api/js/62/8d/common.js</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-08, admin_schedule_2025-10-11, admin_schedule_2025-10-05, admin_community_platforms, admin_today</p>
+                <p><strong>Total calls:</strong> 5</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Referer": "https://burloxfordcollege.janeapp.com/",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\""
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://maps.googleapis.com/maps-api-v3/api/js/62/8d/util.js</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-08, admin_schedule_2025-10-11, admin_schedule_2025-10-05, admin_community_platforms, admin_today</p>
+                <p><strong>Total calls:</strong> 5</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Referer": "https://burloxfordcollege.janeapp.com/",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\""
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar?start_date=2025-10-05&end_date=2025-10-05&location_id=1&include_unscheduled=false&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-05</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803327717",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "H5UkvCfSLoRmFAUHsoiQNa-PYuZx-ljw9lyo3QJLBuNxHUVrktQ2dW9rXeevUtcX02PkaQBoi7HC6g2Gg9J1Rw",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=1182b73959bc42dcbcdc3f7a9150d40f,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.8630364259280221,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "1182b73959bc42dcbcdc3f7a9150d40f-81e3988a1bb84821-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar/wait_list?start_date=2025-10-05&end_date=2025-10-05&location_id=1&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-05</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803327717",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "H5UkvCfSLoRmFAUHsoiQNa-PYuZx-ljw9lyo3QJLBuNxHUVrktQ2dW9rXeevUtcX02PkaQBoi7HC6g2Gg9J1Rw",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=1182b73959bc42dcbcdc3f7a9150d40f,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.8630364259280221,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "1182b73959bc42dcbcdc3f7a9150d40f-a2715588d9303bf4-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v3/integrations/jane_payments/alert_banner?location_id=1</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-10, admin_schedule_staff_13, admin_schedule_2025-10-11, admin_schedule_2025-10-07, admin_schedule_staff_13_2025-10-05_2025-10-11</p>
+                <p><strong>Total calls:</strong> 5</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=17c6abd327b74ac199a7bcbf7c69f08d,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.41058075831765906,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "17c6abd327b74ac199a7bcbf7c69f08d-912e8bb67cd46fff-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar?start_date=2025-10-07&end_date=2025-10-07&location_id=1&include_unscheduled=false&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-07</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803357463",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "09Tr2jdNlJcgiLUoKQXzCKtuZoPRCaLmuIUfNIG58_29XIoNgkuMZin37cg037Qq14LgDKCbcaeMM7pvACCAWQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=17c6abd327b74ac199a7bcbf7c69f08d,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.41058075831765906,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "17c6abd327b74ac199a7bcbf7c69f08d-9101d1c67dfa2eec-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar/wait_list?start_date=2025-10-07&end_date=2025-10-07&location_id=1&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-07</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803357463",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "09Tr2jdNlJcgiLUoKQXzCKtuZoPRCaLmuIUfNIG58_29XIoNgkuMZin37cg037Qq14LgDKCbcaeMM7pvACCAWQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=17c6abd327b74ac199a7bcbf7c69f08d,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.41058075831765906,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "17c6abd327b74ac199a7bcbf7c69f08d-8f768ca970f11d3e-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar?start_date=2025-10-08&end_date=2025-10-08&location_id=1&include_unscheduled=false&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-08</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803357463",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "09Tr2jdNlJcgiLUoKQXzCKtuZoPRCaLmuIUfNIG58_29XIoNgkuMZin37cg037Qq14LgDKCbcaeMM7pvACCAWQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=f86ea9e93c8e4adfba1c2de47e508a04,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.12079971354951491,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "f86ea9e93c8e4adfba1c2de47e508a04-a6153f30461618f9-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar/wait_list?start_date=2025-10-08&end_date=2025-10-08&location_id=1&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-08</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803357463",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "09Tr2jdNlJcgiLUoKQXzCKtuZoPRCaLmuIUfNIG58_29XIoNgkuMZin37cg037Qq14LgDKCbcaeMM7pvACCAWQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=f86ea9e93c8e4adfba1c2de47e508a04,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.12079971354951491,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "f86ea9e93c8e4adfba1c2de47e508a04-beb909d41b56f1ed-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar?start_date=2025-10-10&end_date=2025-10-10&location_id=1&include_unscheduled=false&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-10</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803324060",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "yw-NFbNOxhZIwJu8H-EnB0X53dfbEOJckmij5j0SzZ-lh-zCBkje50G_w1wCO2AlORVbWKqCMR2m3ga9vIu-Ow",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=cbe7292317c1492a88fde93746593283,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.9463026344373543,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "cbe7292317c1492a88fde93746593283-94e978a493fddde1-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar/wait_list?start_date=2025-10-10&end_date=2025-10-10&location_id=1&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-10</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803324060",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "yw-NFbNOxhZIwJu8H-EnB0X53dfbEOJckmij5j0SzZ-lh-zCBkje50G_w1wCO2AlORVbWKqCMR2m3ga9vIu-Ow",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=cbe7292317c1492a88fde93746593283,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.9463026344373543,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "cbe7292317c1492a88fde93746593283-a040abd4ee2c0d51-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar?start_date=2025-10-11&end_date=2025-10-11&location_id=1&include_unscheduled=false&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-11</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803316931",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "mw9zFzjT5SolO2FBRngTvEeLIvm8ZL-D8MuEwnsE0AH1hxLAjdX92yxEOaFbolSeO2ekds32bMLEfSGZ-p2jpQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=d3ffb26a21c3457598db4da5c0e081e8,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.772610023338559,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "d3ffb26a21c3457598db4da5c0e081e8-82957c7dd2f95840-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar/wait_list?start_date=2025-10-11&end_date=2025-10-11&location_id=1&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-11</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803316931",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "mw9zFzjT5SolO2FBRngTvEeLIvm8ZL-D8MuEwnsE0AH1hxLAjdX92yxEOaFbolSeO2ekds32bMLEfSGZ-p2jpQ",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=d3ffb26a21c3457598db4da5c0e081e8,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.772610023338559,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "d3ffb26a21c3457598db4da5c0e081e8-af61f242d8b62720-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar?start_date=2025-10-05&end_date=2025-10-11&location_id=1&staff_member_ids%5B%5D=13&include_unscheduled=false&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_staff_13_2025-10-05_2025-10-11, admin_schedule_staff_13</p>
+                <p><strong>Total calls:</strong> 2</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803327717",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "H5UkvCfSLoRmFAUHsoiQNa-PYuZx-ljw9lyo3QJLBuNxHUVrktQ2dW9rXeevUtcX02PkaQBoi7HC6g2Gg9J1Rw",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=63b7ae45a3444a829326553b9f9a36d8,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.7036364308781552,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "63b7ae45a3444a829326553b9f9a36d8-a0a7b7478115bf29-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/calendar/wait_list?start_date=2025-10-05&end_date=2025-10-11&location_id=1&staff_member_ids%5B%5D=13&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_staff_13_2025-10-05_2025-10-11, admin_schedule_staff_13</p>
+                <p><strong>Total calls:</strong> 2</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803327717",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "H5UkvCfSLoRmFAUHsoiQNa-PYuZx-ljw9lyo3QJLBuNxHUVrktQ2dW9rXeevUtcX02PkaQBoi7HC6g2Gg9J1Rw",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=63b7ae45a3444a829326553b9f9a36d8,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.7036364308781552,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "63b7ae45a3444a829326553b9f9a36d8-a37250de2127a980-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/admin/api/v2/tasks?staff_member_id=13&show_completed=false&show_onboarding=false&browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> admin_tasks</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Browser-Session-ID": "13-1759803340359",
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "5Pz14SbEK-uFIbMoRQMTpoWK293xyeUOblFB3a5BCWuKdJQ2k8IzGoxe68hY2VSE-WZdUoBbNk9a5-SGL9h6zw",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=a18c7cf5074b4a06a1b8d763a273841c,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.37807454512058314,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "a18c7cf5074b4a06a1b8d763a273841c-90ae950bb1fed638-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="auth" class="api-group">
+            <h2>Auth <span class="count-badge">2 endpoints</span></h2>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://community.jane.app/api/auth/sso?jwt=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NzA3NC0xMyIsIm5hbWUiOiJNb2hhbW1lZHJhaXMgU2hhaWtoIiwiZW1haWwiOiJpdHByby5tb2hhbW1lZEBnbWFpbC5jb20iLCJjbGluaWNHdWlkIjoiNzcwNzQiLCJjb3VudHJ5IjoiQ0EiLCJkaXNjaXBsaW5lIjoibWFzc2FnZV90aGVyYXB5IiwicGljdHVyZSI6bnVsbCwiaWF0IjoxNzU5ODAzMzQ5LCJleHAiOjE3NTk4MDM0MDl9.hQeEx1F4sGNtXppcfsKzqR4U4bJ1BV3SCrSlasE8FX8</code>
+                </div>
+                <p><strong>Used on:</strong> admin_community_platforms</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Upgrade-Insecure-Requests": "1",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\""
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://community.jane.app/api/auth/sso?jwt=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NzA3NC0xMyIsIm5hbWUiOiJNb2hhbW1lZHJhaXMgU2hhaWtoIiwiZW1haWwiOiJpdHByby5tb2hhbW1lZEBnbWFpbC5jb20iLCJjbGluaWNHdWlkIjoiNzcwNzQiLCJjb3VudHJ5IjoiQ0EiLCJkaXNjaXBsaW5lIjoibWFzc2FnZV90aGVyYXB5IiwicGljdHVyZSI6bnVsbCwiaWF0IjoxNzU5ODAzMzUwLCJleHAiOjE3NTk4MDM0MTB9.2iA8AXMjHFdG8vcvJP3TN0K2189grQQdqQKDO58f6TQ</code>
+                </div>
+                <p><strong>Used on:</strong> admin_community_platforms</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Upgrade-Insecure-Requests": "1",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\""
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="locale" class="api-group">
+            <h2>Locale <span class="count-badge">1 endpoints</span></h2>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://community.jane.app/api/locale/translations/en-us.json?v=0390999a5193c5e5932457b3c01e6a04</code>
+                </div>
+                <p><strong>Used on:</strong> admin_community_platforms</p>
+                <p><strong>Total calls:</strong> 1</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Referer": "https://community.jane.app/welcome",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "sec-ch-prefers-color-scheme": "light",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\""
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="v2" class="api-group">
+            <h2>V2 <span class="count-badge">5 endpoints</span></h2>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/api/v2/mfa_methods?browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> account_reminder_prefs, account_time_zone, account, account_facebook_login, account_history, account_mfa_verification, account_identity_login</p>
+                <p><strong>Total calls:</strong> 14</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Referer": "https://burloxfordcollege.janeapp.com/account",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "SEEdmgadEvTY6Vnl82p-7MtLJlXPGP0NMQhYkmXpz24myXxNs5sKBdGWAQXusDnOt6eg2r6KLkwFvv3J5HC8yg",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=30565617d34b448c9ebbde3b159c4de1,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.8311826369820862,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "30565617d34b448c9ebbde3b159c4de1-98790a6fe1c78766-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/api/v2/patient/preferences?browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> account_reminder_prefs, account_time_zone, account, account_facebook_login, account_history, account_mfa_verification, account_identity_login</p>
+                <p><strong>Total calls:</strong> 7</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Referer": "https://burloxfordcollege.janeapp.com/account",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "SEEdmgadEvTY6Vnl82p-7MtLJlXPGP0NMQhYkmXpz24myXxNs5sKBdGWAQXusDnOt6eg2r6KLkwFvv3J5HC8yg",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=30565617d34b448c9ebbde3b159c4de1,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.8311826369820862,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "30565617d34b448c9ebbde3b159c4de1-a81800318f36fd6e-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/api/v2/time_zone_options?browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> account_reminder_prefs, account_time_zone, account, account_facebook_login, account_history, account_mfa_verification, account_identity_login</p>
+                <p><strong>Total calls:</strong> 7</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Referer": "https://burloxfordcollege.janeapp.com/account",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "SEEdmgadEvTY6Vnl82p-7MtLJlXPGP0NMQhYkmXpz24myXxNs5sKBdGWAQXusDnOt6eg2r6KLkwFvv3J5HC8yg",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=30565617d34b448c9ebbde3b159c4de1,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.8311826369820862,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "30565617d34b448c9ebbde3b159c4de1-9e6a09868765cc06-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/api/v2/user_accounts/contact_info?browser_tab_id=wsy0o10rd1pyk7c06uv43e</code>
+                </div>
+                <p><strong>Used on:</strong> account_reminder_prefs, account_time_zone, account, account_facebook_login, account_history, account_mfa_verification, account_identity_login</p>
+                <p><strong>Total calls:</strong> 7</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json, text/javascript, */*; q=0.01",
+  "Referer": "https://burloxfordcollege.janeapp.com/account",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "SEEdmgadEvTY6Vnl82p-7MtLJlXPGP0NMQhYkmXpz24myXxNs5sKBdGWAQXusDnOt6eg2r6KLkwFvv3J5HC8yg",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Requested-With": "XMLHttpRequest",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=30565617d34b448c9ebbde3b159c4de1,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.8311826369820862,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "30565617d34b448c9ebbde3b159c4de1-b4d54249ce8981d5-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/api/v2/user_accounts/current_user_info</code>
+                </div>
+                <p><strong>Used on:</strong> admin_panes, admin_today</p>
+                <p><strong>Total calls:</strong> 2</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=4747c3f98a5d4258a184ab621e613763,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.24306597366665328,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "4747c3f98a5d4258a184ab621e613763-bd7ffaee7a2e0103-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="v3" class="api-group">
+            <h2>V3 <span class="count-badge">2 endpoints</span></h2>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/api/v3/feature_flags</code>
+                </div>
+                <p><strong>Used on:</strong> admin_schedule_2025-10-07, admin_today, home, admin_sensitivity, admin_schedule_2025-10-10, account_sessions, admin_schedule_staff_13_2025-10-05_2025-10-11, account, admin_company, account_facebook_login, admin, admin_reports_activity_login_session_id=269, admin_schedule_2025-10-11, admin_tasks, admin_help, account_mfa_verification, account_reminder_prefs, account_identity_login, account_time_zone, account_history</p>
+                <p><strong>Total calls:</strong> 30</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Accept": "application/json",
+  "Browser-Session-ID": "",
+  "Content-Type": "application/json",
+  "Referer": "https://burloxfordcollege.janeapp.com/account",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "X-CSRF-Token": "SEEdmgadEvTY6Vnl82p-7MtLJlXPGP0NMQhYkmXpz24myXxNs5sKBdGWAQXusDnOt6eg2r6KLkwFvv3J5HC8yg",
+  "X-Jane-Version": "v7.1.1365",
+  "X-Uses-Timezone": "true",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=30565617d34b448c9ebbde3b159c4de1,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.8311826369820862,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "30565617d34b448c9ebbde3b159c4de1-987a9822c4f8f7f2-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-url">
+                    <span class="method method-GET">GET</span>
+                    <code>https://burloxfordcollege.janeapp.com/api/v3/feature_enablement</code>
+                </div>
+                <p><strong>Used on:</strong> admin_reports_activity_login_session_id=269, admin_sensitivity, admin_schedule_2025-10-10, admin_schedule_2025-10-11, admin_schedule_2025-10-07, admin_schedule_staff_13_2025-10-05_2025-10-11, admin_company, admin_tasks, admin_today, admin, home, admin_help</p>
+                <p><strong>Total calls:</strong> 22</p>
+
+                <div class="details">
+                    <div class="detail-section">
+                        <h4>Headers</h4>
+                        <pre>{
+  "Referer": "https://burloxfordcollege.janeapp.com/admin",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "baggage": "sentry-environment=production,sentry-release=v7.1.1365,sentry-public_key=0a2411dd501e4441a1f4a27ebdb0b309,sentry-trace_id=7c4f76f9cb504e0ab798ab165f7e0f2d,sentry-org_id=4505290921410560,sentry-sampled=false,sentry-sample_rand=0.052998370821764396,sentry-sample_rate=0",
+  "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "sentry-trace": "7c4f76f9cb504e0ab798ab165f7e0f2d-91552e3177ba11f4-0"
+}</pre>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</body>
+</html>

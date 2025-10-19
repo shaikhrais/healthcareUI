@@ -1,0 +1,209 @@
+{
+  "testSuiteInfo": {
+    "version": "2.0.0",
+    "timestamp": "2025-10-15T10:27:28.192Z",
+    "baseUrl": "http://localhost:3001",
+    "environment": "development"
+  },
+  "summary": {
+    "totalTests": 15,
+    "passedTests": 5,
+    "failedTests": 10,
+    "averageResponseTime": 367,
+    "totalDuration": 2313.8028,
+    "performanceScore": 43
+  },
+  "tests": [
+    {
+      "name": "Basic Health Check",
+      "status": "PASSED",
+      "responseTime": 4,
+      "details": {
+        "status": "ok",
+        "message": "ExpoJane API is running",
+        "timestamp": "2025-10-15T10:27:28.244Z"
+      },
+      "timestamp": "2025-10-15T10:27:28.245Z"
+    },
+    {
+      "name": "Performance Health Check",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 404"
+      },
+      "timestamp": "2025-10-15T10:27:28.251Z"
+    },
+    {
+      "name": "Database Health Check",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 404"
+      },
+      "timestamp": "2025-10-15T10:27:28.257Z"
+    },
+    {
+      "name": "Memory Health Check",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 404"
+      },
+      "timestamp": "2025-10-15T10:27:28.260Z"
+    },
+    {
+      "name": "Response Time - API Root",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 404"
+      },
+      "timestamp": "2025-10-15T10:27:28.264Z"
+    },
+    {
+      "name": "Response Time - Health Endpoint",
+      "status": "PASSED",
+      "responseTime": 2,
+      "details": {
+        "statusCode": 200,
+        "responseTime": "2ms",
+        "threshold": "< 500ms"
+      },
+      "timestamp": "2025-10-15T10:27:28.266Z"
+    },
+    {
+      "name": "Response Time - Performance Metrics",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 404"
+      },
+      "timestamp": "2025-10-15T10:27:28.270Z"
+    },
+    {
+      "name": "Response Time - Authentication Check",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 404"
+      },
+      "timestamp": "2025-10-15T10:27:28.294Z"
+    },
+    {
+      "name": "Concurrent Requests Load Test",
+      "status": "PASSED",
+      "responseTime": 35,
+      "details": {
+        "concurrentRequests": 20,
+        "successful": 20,
+        "failed": 0,
+        "successRate": "100.00%",
+        "throughput": "574.83 req/s",
+        "totalTime": "35ms"
+      },
+      "timestamp": "2025-10-15T10:27:28.330Z"
+    },
+    {
+      "name": "Gradual Load Stress Test",
+      "status": "FAILED",
+      "responseTime": 2092,
+      "details": {
+        "loadLevels": [
+          {
+            "load": 5,
+            "successful": 0,
+            "throughput": "0.00",
+            "responseTime": 9
+          },
+          {
+            "load": 10,
+            "successful": 0,
+            "throughput": "0.00",
+            "responseTime": 17
+          },
+          {
+            "load": 15,
+            "successful": 0,
+            "throughput": "0.00",
+            "responseTime": 13
+          },
+          {
+            "load": 20,
+            "successful": 0,
+            "throughput": "0.00",
+            "responseTime": 25
+          }
+        ],
+        "averageThroughput": "0.00 req/s",
+        "threshold": "> 100 req/s"
+      },
+      "timestamp": "2025-10-15T10:27:30.422Z"
+    },
+    {
+      "name": "Performance Metrics Endpoint",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 404"
+      },
+      "timestamp": "2025-10-15T10:27:30.425Z"
+    },
+    {
+      "name": "Cache Performance Test",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 404"
+      },
+      "timestamp": "2025-10-15T10:27:30.428Z"
+    },
+    {
+      "name": "Cache Clear Functionality",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Request failed with status code 404"
+      },
+      "timestamp": "2025-10-15T10:27:30.432Z"
+    },
+    {
+      "name": "404 Error Handling",
+      "status": "PASSED",
+      "responseTime": 4,
+      "details": {
+        "statusCode": 404,
+        "responseStructure": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /nonexistent-endpoint</pre>\n</body>\n</html>\n",
+        "properErrorHandling": true
+      },
+      "timestamp": "2025-10-15T10:27:30.436Z"
+    },
+    {
+      "name": "Rate Limiting Response",
+      "status": "WARNING",
+      "responseTime": 66,
+      "details": {
+        "totalRequests": 50,
+        "rateLimitedResponses": 0,
+        "rateLimitingActive": false,
+        "note": "Rate limiting may not be active or thresholds are very high"
+      },
+      "timestamp": "2025-10-15T10:27:30.502Z"
+    }
+  ],
+  "performanceMetrics": null,
+  "recommendations": [
+    {
+      "category": "Reliability",
+      "priority": "High",
+      "issue": "10 tests failed",
+      "recommendation": "Review failed tests and fix underlying issues before deployment"
+    },
+    {
+      "category": "Overall Performance",
+      "priority": "High",
+      "issue": "Low performance score (43/100)",
+      "recommendation": "Implement comprehensive performance optimization including caching, compression, and database optimization"
+    }
+  ]
+}

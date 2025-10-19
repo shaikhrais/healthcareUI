@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Data - Jane App Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .nav {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .sample {
+            margin-bottom: 30px;
+        }
+
+        .sample h3 {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .json-key { color: #f92672; }
+        .json-value { color: #a6e22e; }
+        .json-string { color: #e6db74; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>💾 Sample Data</h1>
+        <p>Real JSON examples from API responses and data structures</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2>🔌 API Request Examples</h2>
+
+            <div class="sample">
+                <h3>Example 1: POST Request</h3>
+                <p><strong>URL:</strong> <code>https://o4505290921410560.ingest.sentry.io/api/4505291008311296/envelope/?sentry_version=7&sentry_ke...</code></p>
+                <pre>{"sent_at":"2025-10-07T02:14:41.230Z","sdk":{"name":"sentry.javascript.browser","version":"9.45.0"}}
+{"type":"session"}
+{"sid":"98dee96723ba4af88ff4821a5bf0f775","init":true,"started":"2025-10-07T02:14:41.230Z","timestamp":"2025-10-07T02:14:41.230Z","status":"ok","errors":0,"did":"77074-14","attrs":{"release":"v7.1.1365","environment":"production","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}}</pre>
+            </div>
+
+            <div class="sample">
+                <h3>Example 2: POST Request</h3>
+                <p><strong>URL:</strong> <code>https://o4505290921410560.ingest.sentry.io/api/4505291008311296/envelope/?sentry_version=7&sentry_ke...</code></p>
+                <pre>{"sent_at":"2025-10-07T02:15:01.677Z","sdk":{"name":"sentry.javascript.browser","version":"9.45.0"}}
+{"type":"session"}
+{"sid":"cac38b0865a74179be767b86d6869ef3","init":true,"started":"2025-10-07T02:15:01.677Z","timestamp":"2025-10-07T02:15:01.677Z","status":"ok","errors":0,"did":"77074-14","attrs":{"release":"v7.1.1365","environment":"production","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}}</pre>
+            </div>
+
+            <div class="sample">
+                <h3>Example 3: POST Request</h3>
+                <p><strong>URL:</strong> <code>https://o4505290921410560.ingest.sentry.io/api/4505291008311296/envelope/?sentry_version=7&sentry_ke...</code></p>
+                <pre>{"sent_at":"2025-10-07T02:15:19.975Z","sdk":{"name":"sentry.javascript.browser","version":"9.45.0"}}
+{"type":"session"}
+{"sid":"00c2adbc697e47f88b89ceacd5531527","init":true,"started":"2025-10-07T02:15:19.975Z","timestamp":"2025-10-07T02:15:19.975Z","status":"ok","errors":0,"did":"77074-14","attrs":{"release":"v7.1.1365","environment":"production","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}}</pre>
+            </div>
+
+            <div class="sample">
+                <h3>Example 4: POST Request</h3>
+                <p><strong>URL:</strong> <code>https://o4505290921410560.ingest.sentry.io/api/4505291008311296/envelope/?sentry_version=7&sentry_ke...</code></p>
+                <pre>{"sent_at":"2025-10-07T02:14:49.375Z","sdk":{"name":"sentry.javascript.browser","version":"9.45.0"}}
+{"type":"session"}
+{"sid":"ccdfc7b4171a4db48620d84e66554135","init":true,"started":"2025-10-07T02:14:49.375Z","timestamp":"2025-10-07T02:14:49.375Z","status":"ok","errors":0,"did":"77074-14","attrs":{"release":"v7.1.1365","environment":"production","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}}</pre>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <h2>📦 LocalStorage Data</h2>
+            <div class="sample">
+                <h3>Sample localStorage Content</h3>
+                <pre>{
+  "_grecaptcha": "09AG7bzvGNDaR-9Uyc0Oucm6hHJlc6UaK4ITdrcRzVVSVP1pWDaeqHuw_hUz2SUIbVfeNJVHg6Yp4or3wtkztwMhirjkZfxSHnMUIqXrDUHXIfuHWJpY_nqaeuHfqc_wJq",
+  "commandbar.userstore.77074-14.analytics": "{\"num_command_executions\":0,\"num_shortcut_command_executions\":0,\"num_sessions\":86,\"num_opens\":0,\"num_deadends\":0,\"first_seen_at\":\"2025-05-08T20:58:06.859+00:00\",\"last_seen_at\":\"2025-10-02T15:19:05.184+00:00\"}",
+  "commandbar.userstore.77074-14.properties": "{}",
+  "csrf-token": "SEEdmgadEvTY6Vnl82p-7MtLJlXPGP0NMQhYkmXpz24myXxNs5sKBdGWAQXusDnOt6eg2r6KLkwFvv3J5HC8yg",
+  "debug": "*:warn,*:error",
+  "pos-posdeviceid": "\"pos-ncp7v20eyx\"",
+  "rudder.1e58b401-4c57-4fb7-9fd4-1e761290c3cb.ack": "1759803284408",
+  "rudder.1e58b401-4c57-4fb7-9fd4-1e761290c3cb.inProgress": "{}",
+  "rudder.1e58b401-4c57-4fb7-9fd4-1e761290c3cb.queue": "[]",
+  "rudder.1e58b401-4c57-4fb7-9fd4-1e761290c3cb.reclaimEnd": "null",
+  "rudder.1e58b401-4c57-4fb7-9fd4-1e761290c3cb.reclaimStart": "null",
+  "rudder.daf14525-1772-4d2f-8f63-40eef781a19a.ack": "1759803280416",
+  "rudder.daf14525-1772-4d2f-8f63-40eef781a19a.inProgress": "{}",
+  "rudder.daf14525-1772-4d2f-8f63-40eef781a19a.queue": "[]",
+  "rudder.daf14525-1772-4d2f-8f63-40eef781a19a.reclaimEnd": "null",
+  "rudder.daf14525-1772-4d2f-8f63-40eef781a19a.reclaimStart": "null",
+  "vinyl_store:77074-14": "\"{}\""
+}</pre>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

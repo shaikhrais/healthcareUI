@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementation Guide - Jane App Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .nav {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .section h3 {
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .phase {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .step-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .step-card h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        code {
+            background: #e9ecef;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+            font-size: 0.9em;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .file-structure {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+        }
+
+        .folder { color: #f39c12; }
+        .file { color: #3498db; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 Complete Implementation Guide</h1>
+        <p>Step-by-step instructions to recreate Jane App from scratch</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">← Back to Home</a>
+        <a href="#setup">Setup</a>
+        <a href="#frontend">Frontend</a>
+        <a href="#backend">Backend</a>
+        <a href="#features">Features</a>
+    </div>
+
+    <div class="container">
+        <!-- PHASE 1: PROJECT SETUP -->
+        <div class="section">
+            <div class="phase">📦 PHASE 1: Project Setup & Foundation</div>
+
+            <h3 id="setup">Step 1: Initialize Frontend Project</h3>
+            <pre>npx create-react-app jane-clone
+cd jane-clone
+npm install react-router-dom@6 axios redux react-redux @reduxjs/toolkit
+npm install @sentry/react date-fns</pre>
+
+            <h3>Step 2: Project Structure</h3>
+            <div class="file-structure">
+<span class="folder">jane-clone/</span>
+├── <span class="folder">src/</span>
+│   ├── <span class="folder">components/</span>
+│   │   ├── <span class="file">Dashboard.jsx</span>
+│   │   ├── <span class="file">Schedule.jsx</span>
+│   │   ├── <span class="file">Tasks.jsx</span>
+│   │   ├── <span class="file">Settings.jsx</span>
+│   │   └── <span class="file">Navigation.jsx</span>
+│   ├── <span class="folder">services/</span>
+│   │   ├── <span class="file">api.js</span>
+│   │   └── <span class="file">auth.js</span>
+│   ├── <span class="folder">store/</span>
+│   │   ├── <span class="file">index.js</span>
+│   │   ├── <span class="file">userSlice.js</span>
+│   │   └── <span class="file">scheduleSlice.js</span>
+│   ├── <span class="file">App.jsx</span>
+│   └── <span class="file">index.js</span>
+├── <span class="file">package.json</span>
+└── <span class="file">.env</span>
+            </div>
+
+            <h3>Step 3: Configure Environment</h3>
+            <p>Create <code>.env</code> file:</p>
+            <pre>REACT_APP_API_URL=http://localhost:3001/api/v3
+REACT_APP_SENTRY_DSN=your-sentry-dsn
+REACT_APP_OAUTH_FACEBOOK_ID=your-facebook-app-id
+REACT_APP_OAUTH_TWITTER_ID=your-twitter-app-id</pre>
+        </div>
+
+        <!-- PHASE 2: FRONTEND -->
+        <div class="section">
+            <div class="phase">🎨 PHASE 2: Frontend Implementation</div>
+
+            <h3 id="frontend">Step 4: Setup Hash Routing</h3>
+            <p>Create <code>src/App.jsx</code>:</p>
+            <pre>import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Dashboard from './components/Dashboard';
+import Schedule from './components/Schedule';
+import Tasks from './components/Tasks';
+import Settings from './components/Settings';
+import Navigation from './components/Navigation';
+
+function App() {
+  return (
+    &lt;HashRouter&gt;
+      &lt;div className="app"&gt;
+        &lt;Navigation /&gt;
+        &lt;main&gt;
+          &lt;Routes&gt;
+            &lt;Route path="/" element={&lt;Navigate to="/today" /&gt;} /&gt;
+            &lt;Route path="/today" element={&lt;Dashboard /&gt;} /&gt;
+            &lt;Route path="/schedule/:date" element={&lt;Schedule /&gt;} /&gt;
+            &lt;Route path="/schedule" element={&lt;Schedule /&gt;} /&gt;
+            &lt;Route path="/tasks" element={&lt;Tasks /&gt;} /&gt;
+            &lt;Route path="/admin/company" element={&lt;Settings /&gt;} /&gt;
+          &lt;/Routes&gt;
+        &lt;/main&gt;
+      &lt;/div&gt;
+    &lt;/HashRouter&gt;
+  );
+}
+
+export default App;</pre>
+
+            <h3>Step 5: Create API Service Layer</h3>
+            <p>Create <code>src/services/api.js</code>:</p>
+            <pre>import axios from 'axios';
+
+const API_BASE = process.env.REACT_APP_API_URL;
+
+// Create axios instance with default config
+const api = axios.create({
+  baseURL: API_BASE,
+  headers: {
+    'Content-Type': 'application/json'
+  }
+});
+
+// Add auth token to requests
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('auth_token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// API methods (based on extracted endpoints)
+export const appointmentsAPI = {
+  getAll: () => api.get('/appointments'),
+  getById: (id) => api.get(`/appointments/${id}`),
+  create: (data) => api.post('/appointments', data),
+  update: (id, data) => api.put(`/appointments/${id}`, data),
+  delete: (id) => api.delete(`/appointments/${id}`)
+};
+
+export const scheduleAPI = {
+  getByDate: (date) => api.get(`/schedule?date=${date}`),
+  getStaffSchedule: (staffId, startDate, endDate) =>
+    api.get(`/schedule/staff/${staffId}?start=${startDate}&end=${endDate}`)
+};
+
+export const staffAPI = {
+  getAll: () => api.get('/staff'),
+  getById: (id) => api.get(`/staff/${id}`)
+};
+
+export const tasksAPI = {
+  getAll: () => api.get('/tasks'),
+  create: (data) => api.post('/tasks', data),
+  update: (id, data) => api.put(`/tasks/${id}`, data),
+  delete: (id) => api.delete(`/tasks/${id}`)
+};
+
+export const authAPI = {
+  login: (email, password) =>
+    api.post('/auth/login', { email, password }),
+  logout: () => api.post('/auth/logout'),
+  refreshToken: () => api.post('/auth/refresh'),
+  oauthFacebook: (token) =>
+    api.post('/auth/facebook', { token }),
+  oauthTwitter: (token) =>
+    api.post('/auth/twitter', { token })
+};
+
+export default api;</pre>
+
+            <h3>Step 6: Setup Redux Store</h3>
+            <p>Create <code>src/store/index.js</code>:</p>
+            <pre>import { configureStore } from '@reduxjs/toolkit';
+import userReducer from './userSlice';
+import scheduleReducer from './scheduleSlice';
+import tasksReducer from './tasksSlice';
+
+export const store = configureStore({
+  reducer: {
+    user: userReducer,
+    schedule: scheduleReducer,
+    tasks: tasksReducer
+  }
+});
+
+export default store;</pre>
+
+            <h3>Step 7: Build Dashboard Component</h3>
+            <p>Create <code>src/components/Dashboard.jsx</code>:</p>
+            <pre>import { useEffect, useState } from 'react';
+import { appointmentsAPI } from '../services/api';
+
+function Dashboard() {
+  const [appointments, setAppointments] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadTodayAppointments();
+  }, []);
+
+  const loadTodayAppointments = async () => {
+    try {
+      const response = await appointmentsAPI.getAll();
+      setAppointments(response.data);
+    } catch (error) {
+      console.error('Failed to load appointments:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) return &lt;div&gt;Loading...&lt;/div&gt;;
+
+  return (
+    &lt;div className="dashboard"&gt;
+      &lt;h1&gt;Today&lt;/h1&gt;
+      &lt;div className="appointments-list"&gt;
+        {appointments.map(apt => (
+          &lt;div key={apt.id} className="appointment-card"&gt;
+            &lt;div className="time"&gt;{apt.time}&lt;/div&gt;
+            &lt;div className="patient"&gt;{apt.patient_name}&lt;/div&gt;
+            &lt;div className="type"&gt;{apt.appointment_type}&lt;/div&gt;
+          &lt;/div&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Dashboard;</pre>
+        </div>
+
+        <!-- PHASE 3: BACKEND -->
+        <div class="section">
+            <div class="phase">⚙️ PHASE 3: Backend API Development</div>
+
+            <h3 id="backend">Step 8: Initialize Node.js Backend</h3>
+            <pre>mkdir jane-backend
+cd jane-backend
+npm init -y
+npm install express cors dotenv jsonwebtoken bcrypt pg sequelize
+npm install --save-dev nodemon</pre>
+
+            <h3>Step 9: Backend Structure</h3>
+            <div class="file-structure">
+<span class="folder">jane-backend/</span>
+├── <span class="folder">src/</span>
+│   ├── <span class="folder">controllers/</span>
+│   │   ├── <span class="file">appointments.js</span>
+│   │   ├── <span class="file">auth.js</span>
+│   │   └── <span class="file">schedule.js</span>
+│   ├── <span class="folder">models/</span>
+│   │   ├── <span class="file">User.js</span>
+│   │   ├── <span class="file">Appointment.js</span>
+│   │   └── <span class="file">Staff.js</span>
+│   ├── <span class="folder">routes/</span>
+│   │   ├── <span class="file">api.js</span>
+│   │   └── <span class="file">auth.js</span>
+│   ├── <span class="folder">middleware/</span>
+│   │   └── <span class="file">auth.js</span>
+│   ├── <span class="file">database.js</span>
+│   └── <span class="file">server.js</span>
+├── <span class="file">package.json</span>
+└── <span class="file">.env</span>
+            </div>
+
+            <h3>Step 10: Create Express Server</h3>
+            <p>Create <code>src/server.js</code>:</p>
+            <pre>const express = require('express');
+const cors = require('cors');
+require('dotenv').config();
+
+const apiRoutes = require('./routes/api');
+const authRoutes = require('./routes/auth');
+
+const app = express();
+const PORT = process.env.PORT || 3001;
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+
+// Routes
+app.use('/api/v3', apiRoutes);
+app.use('/auth', authRoutes);
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});</pre>
+
+            <h3>Step 11: Database Models (Sequelize)</h3>
+            <p>Create <code>src/models/Appointment.js</code>:</p>
+            <pre>const { DataTypes } = require('sequelize');
+const sequelize = require('../database');
+
+const Appointment = sequelize.define('Appointment', {
+  id: {
+    type: DataTypes.UUID,
+    defaultValue: DataTypes.UUIDV4,
+    primaryKey: true
+  },
+  patient_name: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  appointment_type: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  start_time: {
+    type: DataTypes.DATE,
+    allowNull: false
+  },
+  end_time: {
+    type: DataTypes.DATE,
+    allowNull: false
+  },
+  staff_id: {
+    type: DataTypes.UUID,
+    allowNull: false
+  },
+  status: {
+    type: DataTypes.ENUM('scheduled', 'confirmed', 'completed', 'cancelled'),
+    defaultValue: 'scheduled'
+  }
+});
+
+module.exports = Appointment;</pre>
+
+            <h3>Step 12: API Endpoints</h3>
+            <p>Create <code>src/routes/api.js</code>:</p>
+            <pre>const express = require('express');
+const router = express.Router();
+const { authMiddleware } = require('../middleware/auth');
+const Appointment = require('../models/Appointment');
+
+// All routes require authentication
+router.use(authMiddleware);
+
+// Get appointments
+router.get('/appointments', async (req, res) => {
+  try {
+    const appointments = await Appointment.findAll();
+    res.json(appointments);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Create appointment
+router.post('/appointments', async (req, res) => {
+  try {
+    const appointment = await Appointment.create(req.body);
+    res.status(201).json(appointment);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+});
+
+// Get schedule
+router.get('/schedule', async (req, res) => {
+  const { date } = req.query;
+  try {
+    const appointments = await Appointment.findAll({
+      where: {
+        start_time: {
+          [Op.gte]: new Date(date),
+          [Op.lt]: new Date(new Date(date).setDate(new Date(date).getDate() + 1))
+        }
+      }
+    });
+    res.json(appointments);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+module.exports = router;</pre>
+        </div>
+
+        <!-- PHASE 4: KEY FEATURES -->
+        <div class="section">
+            <div class="phase">✨ PHASE 4: Implementing Key Features</div>
+
+            <h3 id="features">Feature 1: Schedule Calendar View</h3>
+            <div class="info-box">
+                <strong>Key Requirements:</strong>
+                <ul>
+                    <li>Weekly/Daily view toggle</li>
+                    <li>Time slot grid (e.g., 15-minute intervals)</li>
+                    <li>Drag-and-drop appointments</li>
+                    <li>Color-coded by appointment type</li>
+                    <li>Staff filtering</li>
+                </ul>
+            </div>
+
+            <pre>// Use react-big-calendar or build custom
+npm install react-big-calendar date-fns
+
+import { Calendar, dateFnsLocalizer } from 'react-big-calendar';
+import { format, parse, startOfWeek, getDay } from 'date-fns';
+
+const locales = { 'en-US': require('date-fns/locale/en-US') };
+const localizer = dateFnsLocalizer({ format, parse, startOfWeek, getDay, locales });
+
+function Schedule() {
+  const [events, setEvents] = useState([]);
+
+  return (
+    &lt;Calendar
+      localizer={localizer}
+      events={events}
+      startAccessor="start"
+      endAccessor="end"
+      style={{ height: 700 }}
+    /&gt;
+  );
+}</pre>
+
+            <h3>Feature 2: Authentication System</h3>
+            <div class="info-box">
+                <strong>Implementation Steps:</strong>
+                <ol>
+                    <li>JWT token generation</li>
+                    <li>Password hashing with bcrypt</li>
+                    <li>OAuth 2.0 for Facebook/Twitter</li>
+                    <li>MFA/2FA with TOTP</li>
+                </ol>
+            </div>
+
+            <h3>Feature 3: Task Management</h3>
+            <pre>// Similar to Trello/Asana
+- Create, update, delete tasks
+- Assign to staff members
+- Set due dates
+- Mark complete/incomplete
+- Priority levels</pre>
+
+            <h3>Feature 4: Settings & Preferences</h3>
+            <div class="info-box">
+                Based on extracted data:
+                <ul>
+                    <li>Time zone configuration</li>
+                    <li>Email/SMS notification preferences</li>
+                    <li>Account security (2FA, password)</li>
+                    <li>OAuth connections (Facebook, Twitter)</li>
+                    <li>Session management</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PHASE 5: DEPLOYMENT -->
+        <div class="section">
+            <div class="phase">🚀 PHASE 5: Testing & Deployment</div>
+
+            <h3>Step 13: Testing</h3>
+            <pre>npm install --save-dev @testing-library/react @testing-library/jest-dom
+npm install --save-dev supertest  # For API testing</pre>
+
+            <h3>Step 14: Build for Production</h3>
+            <pre>npm run build</pre>
+
+            <h3>Step 15: Deploy</h3>
+            <div class="warning-box">
+                <strong>Deployment Options:</strong>
+                <ul>
+                    <li><strong>Frontend:</strong> Vercel, Netlify, or AWS S3 + CloudFront</li>
+                    <li><strong>Backend:</strong> Heroku, AWS EC2, or DigitalOcean</li>
+                    <li><strong>Database:</strong> AWS RDS, Heroku Postgres, or DigitalOcean Managed DB</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- REFERENCE TABLE -->
+        <div class="section">
+            <h2>📊 API Endpoints Reference</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Endpoint</th>
+                        <th>Method</th>
+                        <th>Description</th>
+                        <th>Auth Required</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>/api/v3/appointments</code></td>
+                        <td>GET</td>
+                        <td>Get all appointments</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><code>/api/v3/appointments</code></td>
+                        <td>POST</td>
+                        <td>Create new appointment</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><code>/api/v3/schedule</code></td>
+                        <td>GET</td>
+                        <td>Get schedule by date</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><code>/api/v3/staff</code></td>
+                        <td>GET</td>
+                        <td>Get all staff members</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><code>/api/v3/tasks</code></td>
+                        <td>GET</td>
+                        <td>Get all tasks</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><code>/api/v3/feature_flags</code></td>
+                        <td>GET</td>
+                        <td>Get feature configurations</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><code>/auth/login</code></td>
+                        <td>POST</td>
+                        <td>User login</td>
+                        <td>No</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ADDITIONAL TIPS -->
+        <div class="section">
+            <h2>💡 Pro Tips & Best Practices</h2>
+
+            <div class="success-box">
+                <h4>✅ DO:</h4>
+                <ul>
+                    <li>Use TypeScript for better type safety</li>
+                    <li>Implement proper error handling and logging</li>
+                    <li>Add loading states and optimistic UI updates</li>
+                    <li>Use environment variables for sensitive data</li>
+                    <li>Implement rate limiting on API endpoints</li>
+                    <li>Add comprehensive input validation</li>
+                    <li>Use database transactions for critical operations</li>
+                    <li>Implement proper CORS policies</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h4>⚠️ DON'T:</h4>
+                <ul>
+                    <li>Store passwords in plain text</li>
+                    <li>Expose sensitive data in API responses</li>
+                    <li>Skip input validation</li>
+                    <li>Forget to handle edge cases</li>
+                    <li>Hardcode API keys or secrets</li>
+                    <li>Neglect mobile responsiveness</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- RESOURCES -->
+        <div class="section">
+            <h2>📚 Additional Resources</h2>
+            <ul>
+                <li><a href="api-reference.html">View Complete API Reference</a></li>
+                <li><a href="components.html">Component Library Documentation</a></li>
+                <li><a href="data-structures.html">Data Structures Reference</a></li>
+                <li><a href="pages.html">UI Screenshots Gallery</a></li>
+                <li><a href="sample-data.html">Sample JSON Data</a></li>
+                <li><a href="architecture.html">Architecture Overview</a></li>
+            </ul>
+
+            <div class="info-box" style="margin-top: 30px;">
+                <strong>🎓 Learning Path Recommendation:</strong>
+                <ol>
+                    <li>Review all screenshots in the Pages section</li>
+                    <li>Study the API Reference for endpoint patterns</li>
+                    <li>Examine Sample Data to understand response formats</li>
+                    <li>Build features incrementally (Dashboard → Schedule → Tasks → Settings)</li>
+                    <li>Test thoroughly with the sample data</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

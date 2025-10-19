@@ -1,0 +1,386 @@
+{
+  "testSuiteInfo": {
+    "version": "2.0.0",
+    "timestamp": "2025-10-15T10:54:52.500Z",
+    "baseUrl": "http://localhost:3001",
+    "environment": "development"
+  },
+  "summary": {
+    "totalTests": 15,
+    "passedTests": 11,
+    "failedTests": 4,
+    "averageResponseTime": 238,
+    "totalDuration": 2720.2447,
+    "performanceScore": 76
+  },
+  "tests": [
+    {
+      "name": "Basic Health Check",
+      "status": "PASSED",
+      "responseTime": 14,
+      "details": {
+        "status": "healthy",
+        "timestamp": "2025-10-15T10:54:52.571Z",
+        "uptime": 34.9858762,
+        "version": "1.0.0",
+        "checks": {
+          "database": {
+            "status": "healthy",
+            "duration": 6,
+            "timestamp": "2025-10-15T10:54:52.570Z",
+            "details": {
+              "status": "healthy",
+              "connection": "active",
+              "readyState": 1,
+              "pingTime": 0,
+              "database": "test",
+              "collections": 12,
+              "dataSize": "0.00 MB",
+              "indexSize": "0.28 MB"
+            }
+          },
+          "cache": {
+            "status": "healthy",
+            "duration": 0,
+            "timestamp": "2025-10-15T10:54:52.570Z",
+            "details": {
+              "status": "disabled",
+              "reason": "Cache not configured"
+            }
+          },
+          "external-services": {
+            "status": "healthy",
+            "duration": 0,
+            "timestamp": "2025-10-15T10:54:52.570Z",
+            "details": {
+              "status": "healthy",
+              "services": {
+                "twilio": {
+                  "status": "not-configured",
+                  "configured": false
+                },
+                "sendgrid": {
+                  "status": "not-configured",
+                  "configured": false
+                },
+                "stripe": {
+                  "status": "not-configured",
+                  "configured": false
+                }
+              }
+            }
+          },
+          "system": {
+            "status": "healthy",
+            "duration": 1,
+            "timestamp": "2025-10-15T10:54:52.571Z",
+            "details": {
+              "status": "unhealthy",
+              "uptime": 34.9855165,
+              "memory": {
+                "usage": 0.9147879700858476,
+                "heapUsed": "50.57 MB",
+                "heapTotal": "55.29 MB",
+                "healthy": false
+              },
+              "process": {
+                "pid": 10252,
+                "version": "v22.19.0",
+                "platform": "win32",
+                "arch": "x64"
+              }
+            }
+          },
+          "api": {
+            "status": "healthy",
+            "duration": 0,
+            "timestamp": "2025-10-15T10:54:52.571Z",
+            "details": {
+              "status": "healthy",
+              "requests": {
+                "total": 3,
+                "errors": 0,
+                "errorRate": 0,
+                "healthy": true
+              },
+              "receivingRequests": true
+            }
+          }
+        }
+      },
+      "timestamp": "2025-10-15T10:54:52.577Z"
+    },
+    {
+      "name": "Performance Health Check",
+      "status": "WARNING",
+      "responseTime": 7,
+      "details": {
+        "status": "degraded",
+        "timestamp": "2025-10-15T10:54:52.578Z",
+        "metrics": {
+          "requests": {
+            "total": 3,
+            "averageResponseTime": 18.33,
+            "slowRequests": 0,
+            "errorRequests": 0,
+            "slowRequestRate": "0.00%",
+            "errorRate": "0.00%"
+          },
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "hitRate": "0%",
+            "size": 0,
+            "maxSize": 1000
+          },
+          "compression": {
+            "totalSavings": "0.00MB",
+            "enabled": true
+          },
+          "memory": {
+            "current": {
+              "rss": "105.30MB",
+              "heapUsed": "50.24MB",
+              "heapTotal": "54.29MB",
+              "external": "20.01MB"
+            },
+            "peak": {
+              "rss": "105.21MB",
+              "heapUsed": "50.12MB",
+              "timestamp": "2025-10-15T10:54:52.577Z"
+            }
+          },
+          "process": {
+            "uptime": "34s",
+            "cpuUsage": {
+              "user": "2.23s",
+              "system": "0.86s"
+            },
+            "pid": 10252,
+            "nodeVersion": "v22.19.0",
+            "platform": "win32"
+          }
+        },
+        "checks": {
+          "memory": {
+            "status": "healthy",
+            "value": "0.10GB",
+            "threshold": "1.0GB"
+          },
+          "responseTime": {
+            "status": "healthy",
+            "value": "18.33ms",
+            "threshold": "500ms"
+          },
+          "errorRate": {
+            "status": "healthy",
+            "value": "0.00%",
+            "threshold": "1%"
+          },
+          "cacheHitRate": {
+            "status": "degraded",
+            "value": "0%",
+            "threshold": "70%"
+          }
+        }
+      },
+      "timestamp": "2025-10-15T10:54:52.584Z"
+    },
+    {
+      "name": "Database Health Check",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Cannot GET /health/database"
+      },
+      "timestamp": "2025-10-15T10:54:52.591Z"
+    },
+    {
+      "name": "Memory Health Check",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Cannot GET /health/memory"
+      },
+      "timestamp": "2025-10-15T10:54:52.594Z"
+    },
+    {
+      "name": "Response Time - API Root",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Cannot GET /api"
+      },
+      "timestamp": "2025-10-15T10:54:52.599Z"
+    },
+    {
+      "name": "Response Time - Health Endpoint",
+      "status": "PASSED",
+      "responseTime": 14,
+      "details": {
+        "statusCode": 200,
+        "responseTime": "14ms",
+        "threshold": "< 500ms"
+      },
+      "timestamp": "2025-10-15T10:54:52.613Z"
+    },
+    {
+      "name": "Response Time - Performance Metrics",
+      "status": "PASSED",
+      "responseTime": 8,
+      "details": {
+        "statusCode": 200,
+        "responseTime": "8ms",
+        "threshold": "< 500ms"
+      },
+      "timestamp": "2025-10-15T10:54:52.621Z"
+    },
+    {
+      "name": "Response Time - Authentication Check",
+      "status": "FAILED",
+      "responseTime": 0,
+      "details": {
+        "error": "Cannot POST /api/auth/check"
+      },
+      "timestamp": "2025-10-15T10:54:52.637Z"
+    },
+    {
+      "name": "Concurrent Requests Load Test",
+      "status": "WARNING",
+      "responseTime": 107,
+      "details": {
+        "concurrentRequests": 20,
+        "successful": 20,
+        "failed": 0,
+        "successRate": "100.00%",
+        "throughput": "187.39 req/s",
+        "totalTime": "107ms"
+      },
+      "timestamp": "2025-10-15T10:54:52.745Z"
+    },
+    {
+      "name": "Gradual Load Stress Test",
+      "status": "PASSED",
+      "responseTime": 2189,
+      "details": {
+        "loadLevels": [
+          {
+            "load": 5,
+            "successful": 5,
+            "throughput": "264.34",
+            "responseTime": 19
+          },
+          {
+            "load": 10,
+            "successful": 10,
+            "throughput": "285.82",
+            "responseTime": 35
+          },
+          {
+            "load": 15,
+            "successful": 15,
+            "throughput": "368.87",
+            "responseTime": 41
+          },
+          {
+            "load": 20,
+            "successful": 20,
+            "throughput": "352.35",
+            "responseTime": 57
+          }
+        ],
+        "averageThroughput": "317.85 req/s",
+        "threshold": "> 100 req/s"
+      },
+      "timestamp": "2025-10-15T10:54:54.934Z"
+    },
+    {
+      "name": "Performance Metrics Endpoint",
+      "status": "PASSED",
+      "responseTime": 7,
+      "details": {
+        "metricsAvailable": {
+          "hasRequestMetrics": true,
+          "hasCacheMetrics": true,
+          "hasMemoryMetrics": true,
+          "hasProcessMetrics": true
+        },
+        "averageResponseTime": 28.45,
+        "cacheHitRate": "0%",
+        "memoryUsage": "114.42MB"
+      },
+      "timestamp": "2025-10-15T10:54:54.942Z"
+    },
+    {
+      "name": "Cache Performance Test",
+      "status": "PASSED",
+      "responseTime": 121,
+      "details": {
+        "firstRequest": "4ms",
+        "secondRequest": "4ms",
+        "improvement": false,
+        "cacheEffect": "Neutral"
+      },
+      "timestamp": "2025-10-15T10:54:55.063Z"
+    },
+    {
+      "name": "Cache Clear Functionality",
+      "status": "PASSED",
+      "responseTime": 9,
+      "details": {
+        "clearResult": {
+          "status": "success",
+          "message": "Cache cleared successfully",
+          "data": {
+            "cleared": 0,
+            "remaining": 0
+          }
+        },
+        "currentCacheSize": 0
+      },
+      "timestamp": "2025-10-15T10:54:55.073Z"
+    },
+    {
+      "name": "404 Error Handling",
+      "status": "PASSED",
+      "responseTime": 4,
+      "details": {
+        "statusCode": 404,
+        "responseStructure": {
+          "error": "Not Found",
+          "message": "Cannot GET /nonexistent-endpoint",
+          "timestamp": "2025-10-15T10:54:55.074Z"
+        },
+        "properErrorHandling": true
+      },
+      "timestamp": "2025-10-15T10:54:55.078Z"
+    },
+    {
+      "name": "Rate Limiting Response",
+      "status": "PASSED",
+      "responseTime": 138,
+      "details": {
+        "totalRequests": 50,
+        "rateLimitedResponses": 10,
+        "rateLimitingActive": true,
+        "note": "Rate limiting is working"
+      },
+      "timestamp": "2025-10-15T10:54:55.216Z"
+    }
+  ],
+  "performanceMetrics": null,
+  "recommendations": [
+    {
+      "category": "Reliability",
+      "priority": "High",
+      "issue": "4 tests failed",
+      "recommendation": "Review failed tests and fix underlying issues before deployment"
+    },
+    {
+      "category": "Performance Optimization",
+      "priority": "Medium",
+      "issue": "Performance score can be improved (76/100)",
+      "recommendation": "Fine-tune performance settings, implement advanced caching strategies, and optimize critical paths"
+    }
+  ]
+}
